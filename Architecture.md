@@ -4,15 +4,15 @@
 
 FELIX aims to provide a framework for integration of resources of different kinds (e.g. transit network, SDN, IT, etc.) residing in a multi-domain heterogeneous environment. The resulting architecture is flexible and scalable to assure a sufficient level of interaction between various system components. In the FELIX project it is agreed to use a hierarchical model for inter-domain dependency management, with orchestrator entities responsible for synchronization of resources available in particular administrative domains.
 
-The architecture can be seen as a combination of two spaces (see below figure):
-![General architecture](wiki/img/architecture-overview.png)
+The architecture can be seen as a combination of two spaces:
+
+![General architecture](img/architecture-overview.png)
 
 FELIX Space consists of management and control tools to coordinate processes of creation of a virtual environment in a heterogeneous, multi-domain and geographically distant test-bed. The components of the FELIX space will operate in hierarchical model, to enable efficient information management and sharing across multi-domain environment.
 User Space consists of any tool or application a user wants to deploy to control his virtual network environment or to execute a particular operation within it. The selection of tools is completely dependent on specific user requirements and is out of scope of the FELIX framework.
 Both spaces play distinct roles in creation and operation of each virtual network environment, which is created by the FELIX Space upon a request from a user, and then managed by user tools in the USER Space. The figure below depicts more detailed architecture view, including the main functional blocks and their dependencies:
 
-architecture_details
-![Detailed architecture](wiki/img/architecture-detailed.png)
+![Detailed architecture](img/architecture-detailed.png)
 
 The FELIX Space relies on Resource Orchestrators (ROs), Resource Managers (RMs), and the physical (testbed) infrastructure to provide the resources needed for realizing a user slice. Resource Orchestrators (ROs) are stateful entities, responsible for the orchestration of the end-to-end, multi-domain service in the federated infrastructure. It coordinates the reservation and allocation of heterogeneous network and compute resources in each segment.
 
