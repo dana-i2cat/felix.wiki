@@ -1,7 +1,3 @@
-> [Home](Home) > Architecture
-
----
-
 FELIX aims to provide a framework for integration of resources of different kinds (e.g. transit network, SDN, IT, etc.) residing in a multi-domain heterogeneous environment. The resulting architecture is flexible and scalable to assure a sufficient level of interaction between various system components. In the FELIX project it is agreed to use a hierarchical model for inter-domain dependency management, with orchestrator entities responsible for synchronization of resources available in particular administrative domains.
 
 The architecture can be seen as a combination of two spaces:

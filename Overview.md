@@ -1,7 +1,3 @@
-> [Home](Home) > Overview
-
----
-
 The primary objective of the FELIX project (FEderated Test-beds for Large-scale Infrastructure eXperiments) is to create a common framework in which users can request, monitor and manage a slice provisioned over distributed and distant Future Internet experimental facilities in Europe and Japan.
 
 FELIX, submitted as a joint effort of two independent consortia (i.e. FELIX-EU in Europe, FELIX-JP in Japan), builds strong foundations for a federation framework by investigating emerging technologies and Software Defined Networking control frameworks (e.g. Open Grid Forum’s NSI and OFELIA OCF) for the practical applicability in the project.

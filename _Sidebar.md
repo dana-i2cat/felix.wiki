@@ -1,2 +1,2 @@
-* [Overview](wiki/Overview)
-* [Architecture](wiki/Architecture)
+* [Overview](https://github.com/dana-i2cat/felix/wiki/Overview)
+* [Architecture](https://github.com/dana-i2cat/felix/wiki/Architecture)
