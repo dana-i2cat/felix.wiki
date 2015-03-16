@@ -93,6 +93,8 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
 
     _`Note4`: A [Network File System](http://en.wikipedia.org/wiki/Network_File_System) (NFS) can be mounted on the `remote` folder, replacing it. This is useful if you have limited disk space on your server, since any VM image not being currently used by users is stored under that path._
 
+    _`Note5`: C RM (VT AM) will show also a config file for SFA settings. You may only change there the `LDAP_` attributes and null them (set to blank strings or lists)._
+
 ## Additional notes
 
 Please have a look to the wiki *configuration* section for further component configuration.
