@@ -26,6 +26,7 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
     ```
     git clone https://github.com/dana-i2cat/felix.git /opt/felix_git
     mkdir /opt/felix
+    su root # Installation requires root access
     ```
    
     If you have not installed Git previously, do it now
