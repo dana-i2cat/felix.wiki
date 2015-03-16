@@ -1,21 +1,23 @@
 > [Home](home) > Configuration > SDN RM
 
-# `localsettings.py` configuration options (common)
+_**Disclaimer: **The following configuration manual assumes that installation of the whole software has been done according to the installation manual._
 
-## General parameters
+## `localsettings.py` configuration options (common)
+
+### General parameters
 
 | FLAG | Values | Comments |
 |:-----------|------------:|:------------:|
 | `SITE_DOMAIN`       | String | SDN RM (Opt-in) host domain name
 
-## Root (Island Manager) account information
+### Root (Island Manager) account information
 | FLAG | Values | Comments |
 |:-----------|------------:|:------------:|
 | `ROOT_USERNAME`       | String | SDN RM (Opt-in)'s root username (**Note: this does not create a superuser account in Django. You will be requested to do that in the last step of the installation**)
 | `ROOT_PASSWORD`       | String | SDN RM (Opt-in)'s root password
 | `ROOT_EMAIL`       | String | SDN RM (Opt-in)'s root email. **This mail will be used to send notifications**
 
-## Database parameters
+### Database parameters
 | FLAG | Values | Comments |
 |:-----------|------------:|:------------:|
 | `DATABASE_USER`       | String | MySQL username
@@ -23,9 +25,9 @@
 | `DATABASE_HOST`       | String | MySQL host (e.g. 127.0.0.1)
 | `DATABASE_NAME`       | String | Opt-in database name.
 
-# GUI procedures
+## GUI procedures
 
-## Configuring connection with Expedient
+### Configuring connection with Expedient
 From the Manage Website button two actions should be performed:
 
 1. Set Clearinghouse: This sets the username/password which the Clearinghouse (Expedient) will use to authenticate against Opt-in Manager when it uses the XMLRPC interface. Just set:
@@ -40,11 +42,11 @@ From the Manage Website button two actions should be performed:
   * _Password_: Password to use to access the FlowVisor (set during FlowVisor installation)
   * _Server URL_: URL of the FlowVisor's XMLRPC interface. It should be `https://DOMAIN_NAME:PORT/xmlrpc/`, default port is 8080. Notice that `DOMAIN_NAME` can be an IP address as long as it matches the certificate's Common Name of the server where FlowVisor is running.
 
-## Handling Expedient Flowspace requests
+### Handling Expedient Flowspace requests
 
 If properly configured, SDN RM (Opt-in manager) will send an email to the root email once a new request comes from the Expedient.
 
-### Automatically
+#### Automatically
 
 Starting from release 0.8, SDN RM (Opt-in manager) be configured to:
 
@@ -55,6 +57,6 @@ To get to the options, go to _Manage Website_ > _Auto-Approve Settings_. Once in
   * _Grant VLANs automatically_: automatically establishes a connection against other OF AMs involved in the experiment. 
   * _Approve Flowspace automatically_: <u>in conjunction with the previous option</u> it allows to automatically approve the FlowSpace at the island
 
-### Manually
+#### Manually
 
 If the automatic approval has not been enabled on the island, FlowSpace requests must be handled manually. Requests coming from Expedient do **NOT** appear on the "Request list". To see them you have to go to _Administrate Flowspace_ > _Add rule_.
