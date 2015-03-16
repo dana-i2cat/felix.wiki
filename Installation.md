@@ -40,9 +40,13 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
     python install.py
     ```
 
-    The following actions will take place: 
-    * Install dependencies
+    You will see now a graphical interface where you can choose the software modules by pressing the space key. For a typical FELIX installation you should install ``expedient``, ``optin_manager`` and ``vt_manager``.
+
+    Now, the following actions will take place:
+    * Install dependencies (e.g. FlowVisor)
     * Build Certificates (see `Note 2`)
+    
+    For each component, the following actions will take place: 
     * Configure Apache
     * Set file permissions
     * Modify the `localsettings.py` or `mySettings.py` depending on the component being installed
