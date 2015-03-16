@@ -62,3 +62,16 @@ To get to the options, go to _Manage Website_ > _Auto-Approve Settings_. Once in
 #### Manually
 
 If the automatic approval has not been enabled on the island, FlowSpace requests must be handled manually. Requests coming from Expedient do **NOT** appear on the "Request list". To see them you have to go to _Administrate Flowspace_ > _Add rule_.
+
+## SFA and GENI procedures
+
+### Allowing requests to the SFA and GENIv3 interfaces
+
+The last step for configuration relates to the management of the clients that are allowed to communicate against the GENIv3 API of your resource managers (RMs). Both SDN RM and C RM require to authorise the certificate of the clearinghouse that issues the credentials of the client you want to allow. Such certificate can be found in `~/.gcf/ch-cert.pem` in case you are using the GENI Control Framework and Clearinghouse. Enabling a specific peer is achieved in two steps:
+
+1. Add the certificate of the client's clearinghouse in the RM
+  * Add it as a new `.gid` new file (you pick the name) to the `optin_manager/src/python/openflow/optin_manager/geni/v3/trusted_roots/` folder.
+  * **Note**: ensure that this file is unique, i.e. not previously saved under other name or coincident
+1. Append the certificate of the client's clearinghouse in the Apache SSL 
+  * Append it to the `/etc/apache2/ssl.crt/ca_clients.crt`
+  * Restart Apache
