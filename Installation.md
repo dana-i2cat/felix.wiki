@@ -90,7 +90,7 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
 
 ## Additional notes
 
-Please have a look to [Manuals](Manuals) for further component configuration.
+Please have a look to the wiki *configuration* section for further component configuration.
 
 You can use `-f` force flag on OFVER to force installations/upgrades. Take a look at `./ofver -h` for more details.
 
