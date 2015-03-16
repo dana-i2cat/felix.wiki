@@ -1,4 +1,4 @@
-> [Home](home) > [Installation and configuration manuals](manuals) > Installation manual
+> [Home](home) > Installing > Installation manual
 
 ---
 
