@@ -1,4 +1,4 @@
-> [Home](home) > Configuration > Expedient configuration
+> [Home](home) > Configuration > Expedient
 
 ---
 
