@@ -19,7 +19,7 @@ _**Disclaimer:** The following configuration manual assumes that installation of
 ###Root (Island Manager) account information
 | FLAG | Values | Comments |
 |:-----------|------------:|:------------:|
-| `ROOT_USERNAME`       | String | C RM (VT AM)'s root username
+| `ROOT_USERNAME`       | String | C RM (VT AM)'s root username (**Note: this does not create a superuser account in Django. You will be requested to do that in the last step of the installation**)
 | `ROOT_PASSWORD`       | String | C RM (VT AM)'s root password
 | `ROOT_EMAIL`       | String | C RM (VT AM)'s root email
 
