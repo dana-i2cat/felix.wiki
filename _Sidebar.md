@@ -3,3 +3,11 @@
     * [Architecture](https://github.com/dana-i2cat/felix/wiki/Architecture)
 * **Administering**
     * [Installing](https://github.com/dana-i2cat/felix/wiki/Installation)
+    * [Upgrading](https://github.com/dana-i2cat/felix/wiki/Upgrade)
+    * **Configuration**
+        * **Components**
+            * [Expedient](https://github.com/dana-i2cat/felix/wiki/GUI_configuration)
+            * [SDN RM](https://github.com/dana-i2cat/felix/wiki/SDNRM_configuration)
+            * [C RM](https://github.com/dana-i2cat/felix/wiki/CRM_configuration)
+        * **Infrastructure**
+            * [XEN server](https://github.com/dana-i2cat/felix/wiki/XEN_server_configuration)
