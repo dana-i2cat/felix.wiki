@@ -2,7 +2,7 @@
 
 ---
 
-_**Disclaimer:**The following configuration manual assumes that installation of the whole software has been done according to the installation manual._
+_**Disclaimer:** The following configuration manual assumes that installation of the whole software has been done according to the installation manual._
 
 ##`localsettings.py` configuration options (common)
 
