@@ -8,18 +8,22 @@ The present document describes how to install the whole FELIX Management Stack p
 
 Please <u>meet the following requirements strictly</u>, or you may find several and unknown problems (e.g. in Ubuntu 12.04):
 
-* One (or more) GNU/Linux Debian-based distros (see `Note1`)
+* One (or more) GNU/Linux Debian-based distros (FELIX Management Stack) (see `Note1`)
   * Developed and ensured to work on Debian 7.5 and 7.8 (<em>Wheezy</em>)
-* One (or more) GNU/Linux Debian-based distros to be virtualized by XEN (Virtualization Manager installations only)
+  * Among others, uses the following packages:
+    * GIT
+    * _Python 2.7.3_
+    * _Django 1.4.5_ (automatically installed)
+    * _MySQL server_ (automatically installed)
+    * _FlowVisor_ (automatically installed)
+* One (or more) GNU/Linux Debian-based distros to be virtualized by XEN (server/s for C RM)
   * Developed and ensured to work on Debian 6.0.4 and 6.0.8 (<em>Squeeze</em>)
-* GIT
-* The following packages:
-  * Python 2.7
-  * _Django 1.4.5_ (automatically installed)
-  * _MySQL server_ (automatically installed)
-  * _FlowVisor_ (automatically installed)
+  * Among others, uses the following packages:
+    * GIT
+    * _Python 2.6.6_
+    * _XEN hypervisor 4.0.1_
 
-  _`Note1`: the FMS upgrading system (OFVER) [1] supports Debian-based distros only. For other distros you shall install the components manually._
+  _`Note1`: the FMS upgrading system (OFVER) [1] supports Debian-based distros only. For other distros you may try installing the components manually and under your sole responsibility._
 
 ## Installing
 
