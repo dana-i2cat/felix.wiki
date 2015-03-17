@@ -9,7 +9,7 @@ The present document describes how to install the whole FELIX Management Stack p
 Please <u>meet the following requirements strictly</u>, or you may find several and unknown problems (e.g. in Ubuntu 12.04):
 
 * One (or more) GNU/Linux Debian-based distros (FELIX Management Stack) (see `Note1`)
-  * Developed and ensured to work on Debian 7.5 and 7.8 (<em>Wheezy</em>)
+  * Developed and ensured to work on Debian 7.8 (<em>Wheezy</em>)
   * Among others, uses the following packages:
     * GIT
     * _Python 2.7.3_
