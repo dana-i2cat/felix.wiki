@@ -29,7 +29,7 @@ _**Disclaimer:** The following configuration manual assumes that installation of
 
 ## GUI procedures
 
-### Configuring connection with Expedient
+### Configuring connections and authorisation
 From the Manage Website button two actions should be performed:
 
 1. Set Clearinghouse: This sets the username/password which the Clearinghouse (Expedient) will use to authenticate against Opt-in Manager when it uses the XMLRPC interface. Just set:
