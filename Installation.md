@@ -11,6 +11,7 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
 * One (or more) GNU/Linux Debian-based distros (see `Note1`)
   * Developed and ensured to work on Debian 7.5 and 7.8 (<em>Wheezy</em>)
 * One (or more) GNU/Linux Debian-based distros to be virtualized by XEN (Virtualization Manager installations only)
+  * Developed and ensured to work on Debian 6.0.4 and 6.0.8 (<em>Squeeze</em>)
 * _FlowVisor (Opt-in Manager installations only)_ (automatically installed)
 * The following packages:
   * Python 2.7
