@@ -16,6 +16,7 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
     * _Django 1.4.5_ (automatically installed)
     * _MySQL server_ (automatically installed)
     * _FlowVisor_ (automatically installed)
+  * The following ones must be installed
 * One (or more) GNU/Linux Debian-based distros to be virtualized by XEN (server/s for C RM)
   * Developed and ensured to work on Debian 6.0.4 and 6.0.8 (<em>Squeeze</em>)
   * Among others, uses the following packages:
@@ -58,7 +59,7 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
     * Modify the `localsettings.py` or `mySettings.py` depending on the component being installed
     * Populate database
     
-    When installation starts, ofver will ask if it is an OFELIA project installation or not. Select No (`N`) for FELIX (non-OFELIA) testbeds.
+    When installation starts, ofver will ask if it is an OFELIA project installation or not. Select `no` for FELIX (non-OFELIA) testbeds.
 
     _`Note2`: When installing the component, you will need to create the certificates for the Certification Authority (CA) first and for the server later. Do not use the same Common Name (CN) for both of them, and make sure that the CN you use in the server later certificate (you can use an IP) is the same you then set in the `SITE_DOMAIN` field in the `localsettings.py` file._
 
