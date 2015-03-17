@@ -12,11 +12,12 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
   * Developed and ensured to work on Debian 7.5 and 7.8 (<em>Wheezy</em>)
 * One (or more) GNU/Linux Debian-based distros to be virtualized by XEN (Virtualization Manager installations only)
   * Developed and ensured to work on Debian 6.0.4 and 6.0.8 (<em>Squeeze</em>)
-* _FlowVisor (Opt-in Manager installations only)_ (automatically installed)
+* GIT
 * The following packages:
   * Python 2.7
   * _Django 1.4.5_ (automatically installed)
   * _MySQL server_ (automatically installed)
+  * _FlowVisor_ (automatically installed)
 
   _`Note1`: the FMS upgrading system (OFVER) [1] supports Debian-based distros only. For other distros you shall install the components manually._
 
