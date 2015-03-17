@@ -16,7 +16,13 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
     * _Django 1.4.5_ (automatically installed)
     * _MySQL server_ (automatically installed)
     * _FlowVisor_ (automatically installed)
-  * The following ones must be installed
+  * The following packages must be installed beforehand:
+
+    ```
+    apt-get install python-pip
+    pip install xmltodict==0.9.0
+    pip install pytz==2014.1.1
+    ```
 * One (or more) GNU/Linux Debian-based distros to be virtualized by XEN (server/s for C RM)
   * Developed and ensured to work on Debian 6.0.4 and 6.0.8 (<em>Squeeze</em>)
   * Among others, uses the following packages:
