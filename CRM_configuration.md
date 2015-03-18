@@ -98,6 +98,18 @@ In order to advertise the resources of your island in an appropriate manner, you
 ```
 HRN = ocf.<your_organization_name_in_lowercase> # Example: ocf.i2cat
 ```
+Finally, restart Apache.
+If you have RO deployed in your island and at least run once, you should delete the CRM resources inside RO's database. In a console, write the following:
+
+```
+mongo
+> use felix_ro
+> db.resource.com.node.drop()
+> db.resource.com.link.drop()
+> exit
+```
+
+After that, and assuming that [[SDNRM resources are deleted|SDNRM_configuration]] as well, you may restart the RO.
 
 ### Allowing requests to the SFA and GENIv3 interfaces
 
