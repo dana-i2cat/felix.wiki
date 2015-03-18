@@ -82,7 +82,7 @@ mongo
 > exit
 ```
 
-After that (and assuming that [[CRM resources are deleted|CRM_configuration]] as well, you may restart the RO.
+After that, and assuming that [[CRM resources are deleted|CRM_configuration#setting-the-urn-for-your-island]] as well, you may restart the RO.
 
 ### Allowing requests to the SFA and GENIv3 interfaces
 
