@@ -71,6 +71,19 @@ In order to advertise the resources of your island in an appropriate manner, you
 ```
 HRN = ocf.<your_organization_name_in_lowercase> # Example: ocf.i2cat
 ```
+Finally, restart Apache.
+If you have RO deployed in your island and at least run once, you should delete the SDNRM resources inside RO's database. In a console, write the following:
+
+```
+mongo
+> use felix_ro
+> db.resource.of.node.drop()
+> db.resource.of.link.drop()
+> exit
+```
+
+After that (and assuming that [[CRM resources are deleted|CRM_configuration]] as well, you may restart the RO.
+
 ### Allowing requests to the SFA and GENIv3 interfaces
 
 The last step for configuration relates to the management of the clients that are allowed to communicate against the GENIv3 API of your resource managers (RMs). Both SDN RM and C RM require to authorise the certificate of the clearinghouse that issues the credentials of the client you want to allow. Such certificate can be found in `~/.gcf/ch-cert.pem` in case you are using the GENI Control Framework and Clearinghouse. Enabling a specific peer is achieved in two steps:
