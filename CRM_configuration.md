@@ -109,7 +109,7 @@ mongo
 > exit
 ```
 
-After that, and assuming that [[SDNRM resources are deleted|SDNRM_configuration]] as well, you may restart the RO.
+After that, and assuming that [[SDNRM resources are deleted|SDNRM_configuration#setting-the-urn-for-your-island]] as well, you may restart the RO.
 
 ### Allowing requests to the SFA and GENIv3 interfaces
 
