@@ -92,6 +92,13 @@ Create a server from the _Add a server_ link in the Dashboard or in the _Adminis
 
 ## SFA and GENI procedures
 
+### Setting the URN for your island
+
+In order to advertise the resources of your island in an appropriate manner, you should change the `HRN` setting in the file `vt_manager/src/python/vt_manager/communication/geni/v3/settings/vtam.py` as follows:
+```
+HRN = ocf.<your_organization_name_in_lowercase> # Example: ocf.i2cat
+```
+
 ### Allowing requests to the SFA and GENIv3 interfaces
 
 The last step for configuration relates to the management of the clients that are allowed to communicate against the GENIv3 API of your resource managers (RMs). Both C RM and SDN RM require to authorise the certificate of the clearinghouse that issues the credentials of the client you want to allow. Such certificate can be found in `~/.gcf/ch-cert.pem` in case you are using the GENI Control Framework and Clearinghouse. Enabling a specific peer is achieved in two steps:
