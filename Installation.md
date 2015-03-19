@@ -30,7 +30,7 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
     * _Python 2.6.6_
     * _XEN hypervisor 4.0.1_
 
-  _`Note1`: the FMS upgrading system (OFVER) [1] supports Debian-based distros only. For other distros you may try installing the components manually and under your sole responsibility._
+  _`Note1`: the FMS upgrading system (OFVER) [1] supports Debian-based distributions only. For other distros you may try installing the components manually and under your sole responsibility._
 
 ## Installing
 
@@ -65,9 +65,9 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
     * Modify the `localsettings.py` or `mySettings.py` depending on the component being installed
     * Populate database
     
-    When installation starts, ofver will ask if it is an OFELIA project installation or not. Select `no` for FELIX (non-OFELIA) testbeds.
+    _`Note2`: When installation starts, `ofver` will ask if it is an OFELIA project installation or not. This has a number of implications, such as the type of templates downloaded and so on. Select `no` for FELIX (non-OFELIA) testbeds._
 
-    _`Note2`: When installing the component, you will need to create the certificates for the Certification Authority (CA) first and for the server later. Do not use the same Common Name (CN) for both of them, and make sure that the CN you use in the server later certificate (you can use an IP) is the same you then set in the `SITE_DOMAIN` field in the `localsettings.py` file._
+    _`Note3`: When installing the component, you will need to create the certificates for the Certification Authority (CA) first and for the server later. Do not use the same Common Name (CN) for both of them, and make sure that the CN you use in the server later certificate (you can use an IP) is the same you then set in the `SITE_DOMAIN` field in the `localsettings.py` file._
 
 1. For OXAD (XEN agent for virtualization purposes):
 
@@ -102,17 +102,14 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
     └── repository
 
     ```
-    _`Note3`: When installation starts, `ofver` will ask if it is an OFELIA project installation or not, and accordingly `ofver` will download the VMs templates from the proper storage._
 
     _`Note4`: A [Network File System](http://en.wikipedia.org/wiki/Network_File_System) (NFS) can be mounted on the `remote` folder, replacing it. This is useful if you have limited disk space on your server, since any VM image not being currently used by users is stored under that path._
 
-    _`Note5`: C RM (VT AM) will show also a config file for SFA settings. You may only change there the `LDAP_` attributes and null them (set to blank strings or lists)._
-
 ## Additional notes
 
-Please have a look to the wiki *configuration* section for further component configuration.
+  _`Note5`: C RM (VT AM) will show also a config file for SFA settings. You may only change there the attributes starting with `LDAP` and null them (i.e. set to blank strings or lists)._
 
-You can use `-f` force flag on OFVER to force installations/upgrades. Take a look at `./ofver -h` for more details.
+Please have a look to the wiki *Configuration* section for detailed component configuration.
 
 ## References
 
