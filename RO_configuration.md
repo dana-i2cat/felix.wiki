@@ -1,0 +1,50 @@
+> [Home](home) > Configuration > RO
+
+---
+
+_**Disclaimer:** The following configuration manual assumes that installation of the whole software has been done according to the installation manual._
+
+## Configuration options
+
+The configuration files are located under `modules/resource/orchestrator/conf`.
+
+The default settings should be left as they are.
+
+# Adding managed RMs
+
+The RO keeps a list of RMs (peers). This list is used to steer the experimenter requests and also to peridically update the resources.
+
+The data can be inserted either by the ``manage.py`` script or using the ``configure_rms.sh`` interactive script:
+
+1. Using the interactive script:
+  * ``cd modules/resource/orchestrator/deploy``
+  * ``./configure_rms.sh``
+1. Using directly the admin script:
+  * ``cd modules/resource/orchestrator/src/admin/db``
+  * You may add, delete or dump entries so that RO can communicate with your RMs:
+    *  Syntax: ``python manage.py [add_route_entry|delete_route_entry|dump] [params]``
+      * Parameters (only for add/delete):
+        * ``$type`` can be one of _virtualisation_, _sdn_networking_, _stitching_entity_ or _transport_network_
+        * ``$host_ip``, ``$host_port`` is the IP and port where the RM is listening
+        * ``$protocol`` is usually _https_ or _http_
+        * ``$am_type``, ``$am_version``, usually set to type _geni_ and version _3_
+        * ``$endpoint`` URI where the API is exposed, e.g. _/xmlrpc/geni/3/_
+        * Others: ``--user``, ``--password`` may be added iff needed to provide BasicAuth
+    *  Adding entry: ``python manage.py add_route_entry -t "$type" -a "$host_ip" -p "$host_port" --protocol "$protocol" --endpoint "$endpoint" --am_type "$am_type" --am_version $am_version``
+    * Removing entry: ``python manage.py delete_route_entry -t "$type" -a "$host_ip" -p "$host_port" --protocol "$protocol" --endpoint "$endpoint" --am_type "$am_type" --am_version $am_version``
+    *  Dumping all entries: ``python manage.py dump``
+
+## SFA and GENI procedures
+
+### Allowing requests to the SFA and GENIv3 interfaces
+
+The last step for configuration relates to the management of the clients that are allowed to communicate against the GENIv3 API of your resource managers (RMs). Both C RM and SDN RM require to authorise the certificate of the clearinghouse that issues the credentials of the client you want to allow. Such certificate can be found in `~/.gcf/ch-cert.pem` in case you are using the GENI Control Framework and Clearinghouse.
+
+_`Note1`: in the first stages of deployment, every FELIX island will use the same certificates (and respective keys) for ClearingHouse and user Alice. Request such certificates and place them in `~/.gcf/ch-cert.pem` (`~/.gcf/ch-key.pem`), `~/.gcf/trusted_roots/ch-cert.pem`, `~/.gcf/trusted_roots/CATedCACerts.pem` and `~/.gcf/alice-cert.pem` (`~/.gcf/alice-key.pem`), respectively. If using RMs that request to have a copy of the client or peer certificate to be trusted, place the Clearinghouse certificate under their respective folders (see below for RO)._
+
+Enabling a specific peer is achieved in a simple step:
+
+1. Add the certificate of the client's clearinghouse in the RRO
+  * Add it as a new file (you pick the name) to the `modules/resource/orchestrator/cert/trusted` folder.
+  * **Note**: ensure that this file is unique, i.e. not previously saved under other name or coincident
+  * Restart the RO service
