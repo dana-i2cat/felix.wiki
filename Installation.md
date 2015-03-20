@@ -44,7 +44,7 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
    
     If you have not installed Git previously, do it now
 
-1. For Expedient, Opt-in, VT manager: choose the components to install as a root user. This will implicitly trigger OFVER:
+1. For **Expedient**, **SDN RM (Opt-in)**, **C RM (VT manager)**: choose the components to install as a root user. This will implicitly trigger OFVER:
     ```
     cp -Rp /opt/felix_git /opt/felix/ocf
     cd /opt/felix/ocf
@@ -69,7 +69,13 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
 
     _`Note3`: When installing the component, you will need to create the certificates for the Certification Authority (CA) first and for the server later. Do not use the same Common Name (CN) for both of them, and make sure that the CN you use in the server later certificate (you can use an IP) is the same you then set in the `SITE_DOMAIN` field in the `localsettings.py` file._
 
-1. For OXAD (XEN agent for virtualization purposes):
+1. For **RO**, access the `deploy` folder and run the installation script:
+    ```
+    cd modules/resource/orchestrator/deploy
+    ./install.sh
+    ```
+
+1. For **OXAD** (XEN agent for virtualization purposes):
 
     Create the directory and clone the repository:
     ```
