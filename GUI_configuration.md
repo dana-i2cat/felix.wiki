@@ -4,7 +4,9 @@
 
 _**Disclaimer:** The following configuration manual assumes that installation of the whole software has been done according to the installation manual._
 
-##`localsettings.py` configuration options (common)
+## Configuration options
+
+The configuration file is located at `expedient/src/python/expedient/clearinghouse/localsettings.py`.
 
 ###General parameters
 
