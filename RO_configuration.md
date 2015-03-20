@@ -8,7 +8,7 @@ _**Disclaimer:** The following configuration manual assumes that installation of
 
 The configuration files are located under `modules/resource/orchestrator/conf`.
 
-The default settings should be left as they are.
+The default settings should be left in their original form.
 
 # Adding managed RMs
 
@@ -38,7 +38,7 @@ The data can be inserted either by the ``manage.py`` script or using the ``confi
 
 ### Allowing requests to the SFA and GENIv3 interfaces
 
-The last step for configuration relates to the management of the clients that are allowed to communicate against the GENIv3 API of your resource managers (RMs). Both C RM and SDN RM require to authorise the certificate of the clearinghouse that issues the credentials of the client you want to allow. Such certificate can be found in `~/.gcf/ch-cert.pem` in case you are using the GENI Control Framework and Clearinghouse.
+The last step for configuration relates to the management of the clients that are allowed to communicate against the GENIv3 API of the RO. As with C RM and SDN RM, RO requires to authorise the certificate of the clearinghouse that issues the credentials of the client you want to allow. Such certificate can be found in `~/.gcf/ch-cert.pem` in case you are using the GENI Control Framework and Clearinghouse.
 
 _`Note1`: in the first stages of deployment, every FELIX island will use the same certificates (and respective keys) for ClearingHouse and user Alice. Request such certificates and place them in `~/.gcf/ch-cert.pem` (`~/.gcf/ch-key.pem`), `~/.gcf/trusted_roots/ch-cert.pem`, `~/.gcf/trusted_roots/CATedCACerts.pem` and `~/.gcf/alice-cert.pem` (`~/.gcf/alice-key.pem`), respectively. If using RMs that request to have a copy of the client or peer certificate to be trusted, place the Clearinghouse certificate under their respective folders (see below for RO)._
 
