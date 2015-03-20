@@ -7,6 +7,7 @@
     * **Configuration**
         * **Components**
             * [Expedient](https://github.com/dana-i2cat/felix/wiki/GUI_configuration)
+            * [RO](https://github.com/dana-i2cat/felix/wiki/RO_configuration)
             * [SDN RM](https://github.com/dana-i2cat/felix/wiki/SDNRM_configuration)
             * [C RM](https://github.com/dana-i2cat/felix/wiki/CRM_configuration)
         * **Infrastructure**
