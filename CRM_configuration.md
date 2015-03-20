@@ -4,7 +4,9 @@
 
 _**Disclaimer:** The following configuration manual assumes that installation of the whole software has been done according to the installation manual._
 
-##`mySettings.py` configuration options (common)
+## Configuration options
+
+The configuration file is located at `vt_manager/src/python/vt_manager/mySettings.py`.
 
 ### General parameters
 
@@ -113,10 +115,14 @@ After that, and assuming that [[SDNRM resources are deleted|SDNRM_configuration#
 
 ### Allowing requests to the SFA and GENIv3 interfaces
 
-The last step for configuration relates to the management of the clients that are allowed to communicate against the GENIv3 API of your resource managers (RMs). Both C RM and SDN RM require to authorise the certificate of the clearinghouse that issues the credentials of the client you want to allow. Such certificate can be found in `~/.gcf/ch-cert.pem` in case you are using the GENI Control Framework and Clearinghouse. Enabling a specific peer is achieved in two steps:
+The last step for configuration relates to the management of the clients that are allowed to communicate against the GENIv3 API of your resource managers (RMs). Both C RM and SDN RM require to authorise the certificate of the clearinghouse that issues the credentials of the client you want to allow. Such certificate can be found in `~/.gcf/ch-cert.pem` in case you are using the GENI Control Framework and Clearinghouse.
+
+_`Note1`: in the first stages of deployment, every FELIX island will use the same certificates (and respective keys) for ClearingHouse and user Alice. Request such certificates and place them in `~/.gcf/ch-cert.pem` (`~/.gcf/ch-key.pem`), `~/.gcf/trusted_roots/ch-cert.pem`, `~/.gcf/trusted_roots/CATedCACerts.pem` and `~/.gcf/alice-cert.pem` (`~/.gcf/alice-key.pem`), respectively. If using RMs that request to have a copy of the client or peer certificate to be trusted, place the Clearinghouse certificate under their respective folders (see below for C RM)._
+
+Enabling a specific peer is achieved in two steps:
 
 1. Add the certificate of the client's clearinghouse in the RM
-  * Add it as a new `.gid` new file (you pick the name) to the `vt_manager/src/python/vt_manager/communication/geni/v3/trusted_roots` folder.
+  * Add it as a new `.gid` file (you pick the name) to the `vt_manager/src/python/vt_manager/communication/geni/v3/trusted_roots` folder.
   * **Note**: ensure that this file is unique, i.e. not previously saved under other name or coincident
 1. Append the certificate of the client's clearinghouse in the Apache SSL 
   * Append it to the `/etc/apache2/ssl.crt/ca_clients.crt`
