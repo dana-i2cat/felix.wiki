@@ -12,6 +12,7 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
   * Developed and ensured to work on Debian 7.8 (<em>Wheezy</em>)
   * Among others, uses the following packages:
     * GIT
+    * _Apache 2.2_
     * _Python 2.7.3_
     * _Django 1.4.5_ (automatically installed)
     * _MySQL server_ (automatically installed)
