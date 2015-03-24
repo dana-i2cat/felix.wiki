@@ -10,13 +10,13 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
 
 * One (or more) GNU/Linux Debian-based distros (FELIX Management Stack) (see `Note1`)
   * Developed and ensured to work on Debian 7.8 (<em>Wheezy</em>)
-  * Among others, uses the following packages:
+  * Among others, it uses the following packages:
     * GIT
     * _Apache 2.2_
     * _Python 2.7.3_
     * _Django 1.4.5_ (automatically installed)
     * _MySQL server_ (automatically installed)
-    * _FlowVisor_ (automatically installed)
+    * _FlowVisor_ (automatically installed, requires min. 2GB RAM)
   * The following packages must be installed beforehand:
 
     ```
@@ -26,7 +26,7 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
     ```
 * One (or more) GNU/Linux Debian-based distros to be virtualized by XEN (server/s for C RM)
   * Developed and ensured to work on Debian 6.0.4 and 6.0.8 (<em>Squeeze</em>)
-  * Among others, uses the following packages:
+  * Among others, it uses the following packages:
     * GIT
     * _Python 2.6.6_
     * _XEN hypervisor 4.0.1_
