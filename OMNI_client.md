@@ -23,6 +23,8 @@ Also, take care to change `$am_address/$endpoint` by:
  * RO, CRM, SDNRM, SERM: `/xmlrpc/geni/3/`
  * TNRM: `/` (eiSoil-based RMs)
 
+## Running
+
 ### Running the Clearinghouse
 
 The GENI Clearinghouse will have a pair of keys (typically located under `~/.gcf`) that must be accepted by the target server (if you are experiencing credentials problems, see the corresponding sections in the wiki page of each RM to know how to place the Clearinghouse keys into their respective *trusted_roots* folders).
@@ -44,8 +46,6 @@ INFO:gcf-ch:GENI CH Listening on port 8000...
 ```
 
 Upon receiving a request (whose target is any RM), the CH should generate or return a valid credential; for which there will be a new line in the console.
-
-## Running
 
 ### OMNI commands
 
