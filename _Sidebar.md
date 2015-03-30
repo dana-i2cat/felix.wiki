@@ -12,5 +12,5 @@
             * [C RM](https://github.com/dana-i2cat/felix/wiki/CRM_configuration)
         * **Infrastructure**
             * [XEN server](https://github.com/dana-i2cat/felix/wiki/XEN_server_configuration)
- * **Experimenting**
+* **Experimenting**
     * [OMNI client](https://github.com/dana-i2cat/felix/wiki/OMNI_client)
