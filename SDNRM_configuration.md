@@ -45,6 +45,7 @@ From the Manage Website button two actions should be performed:
   * _Username_: Username to use to access the FlowVisor (set during FlowVisor installation)
   * _Password_: Password to use to access the FlowVisor (set during FlowVisor installation)
   * _Server URL_: URL of the FlowVisor's XMLRPC interface. It should be `https://DOMAIN_NAME:PORT/xmlrpc/`, default port is 8080. Notice that `DOMAIN_NAME` can be an IP address as long as it matches the certificate's Common Name of the server where FlowVisor is running.
+  * _Verify Certificates?_: Do not set.
 
 ### Handling Expedient Flowspace requests
 
