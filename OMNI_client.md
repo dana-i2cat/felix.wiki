@@ -21,7 +21,7 @@ Download the latest GENI Control Framework source from the [website](http://trac
 To configure OMNI, you may follow the instructions in the above GCF website or do as follows:
 
 1. Download the configuration files as a [compressed file](https://github.com/dana-i2cat/felix/raw/gh-pages/zip/gcf_omni_config_files.tar.gz) or [individually](https://github.com/dana-i2cat/felix/tree/gh-pages/conf/gcf_ch).
-1. Uncompress in your remote server, under your `~/.gcf` folder.
+1. Uncompress in your remote server, under your `~/.gcf` folder (create the folder if it is not there yet).
 1. Modify the content of every line commented with "changeMe" to match the name of your organisation. Respect the format of the URN there.
 
 #### Generating the GCF CH certificates
