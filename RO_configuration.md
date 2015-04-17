@@ -44,7 +44,11 @@ _`Note1`: in the first stages of deployment, every FELIX island will use the sam
 
 Enabling a specific peer is achieved in a simple step:
 
-1. Add the certificate of the client's clearinghouse in the RRO
-  * Add it as a new file (you pick the name) to the `modules/resource/orchestrator/cert/trusted` folder.
+1. Add the certificate of the client's clearinghouse in the RO
+  * Add it as a new `.gid` file (you pick the name) to the `trusted` folder.
+    
+    ```
+    cp -p ~/.gcf/ch-cert.pem <path_to_ro>/modules/resource/orchestrator/cert/trusted/felix-<organisation>.gid
+    ```
   * **Note**: ensure that this file is unique, i.e. not previously saved under other name or coincident
   * Restart the RO service
