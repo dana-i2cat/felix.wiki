@@ -122,8 +122,12 @@ _`Note1`: in the first stages of deployment, every FELIX island will use the sam
 Enabling a specific peer is achieved in two steps:
 
 1. Add the certificate of the client's clearinghouse in the RM
-  * Add it as a new `.gid` file (you pick the name) to the `vt_manager/src/python/vt_manager/communication/geni/v3/trusted_roots` folder.
+  * Add it as a new `.gid` file (you pick the name) to the `trusted_roots` folder:
+
+    ```
+    cp -p ~/.gcf/ch-cert.pem <path_to_felix_stack>/vt_manager/src/python/vt_manager/communication/geni/v3/trusted_roots/felix-<organisation>.gid
+    ```
   * **Note**: ensure that this file is unique, i.e. not previously saved under other name or coincident
 1. Append the certificate of the client's clearinghouse in the Apache SSL 
-  * Append it to the `/etc/apache2/ssl.crt/ca_clients.crt`
+  * Append it to the end of the `/etc/apache2/ssl.crt/ca_clients.crt` file
   * Restart Apache
