@@ -125,7 +125,7 @@ Enabling a specific peer is achieved in two steps:
   * Add it as a new `.gid` file (you pick the name) to the `trusted_roots` folder:
 
     ```
-    cp -p ~/.gcf/ch-cert.pem <path_to_felix_stack>/vt_manager/src/python/vt_manager/communication/geni/v3/trusted_roots/felix-<organisation>.gid
+    cp -p ~/.gcf/ch-cert.pem <path_to_ocf>/vt_manager/src/python/vt_manager/communication/geni/v3/trusted_roots/felix-<organisation>.gid
     ```
   * **Note**: ensure that this file is unique, i.e. not previously saved under other name or coincident
 1. Append the certificate of the client's clearinghouse in the Apache SSL 
