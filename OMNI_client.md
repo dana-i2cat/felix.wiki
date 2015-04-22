@@ -279,3 +279,26 @@ Several tags here as well to be customised to fit the parameters of the desired 
   </link>
 </rspec>
 ```
+
+#### RO
+
+In order to send a request to RO, the resources defined in the above RSpecs must be placed (without the `xml` and `rspec` tags) inside the following structure:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<rspec  xmlns="http://www.geni.net/resources/rspec/3"
+        xmlns:xs="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:openflow="http://www.geni.net/resources/rspec/ext/openflow/3"
+        xmlns:sharedvlan="http://www.geni.net/resources/rspec/ext/shared-vlan/1"
+        xmlns:stitch="http://hpn.east.isi.edu/rspec/ext/stitch/0.1/"
+        xs:schemaLocation="http://hpn.east.isi.edu/rspec/ext/stitch/0.1/
+            http://hpn.east.isi.edu/rspec/ext/stitch/0.1/stitch-schema.xsd
+            http://www.geni.net/resources/rspec/3/request.xsd
+            http://www.geni.net/resources/rspec/ext/shared-vlan/1/request.xsd
+            http://www.geni.net/resources/rspec/ext/openflow/3/of-resv.xsd"
+        type="request">
+
+    ... PLACE CRM, SDNRM, SERM, TNRM resources here ...
+
+</rspec>
+```
