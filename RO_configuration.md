@@ -8,7 +8,14 @@ _**Disclaimer:** The following configuration manual assumes that installation of
 
 The configuration files are located under `modules/resource/orchestrator/conf`.
 
-The default settings should be left in their original form.
+## Configuration for RO
+
+The default settings files (`flask.conf`, `geniv3.conf`, `log.conf`, `ro.conf`) should be left in their original form.
+
+### Configuration for monitoring
+
+The files `crm.json`, `sdnrm.json` and `serm.json` **must be filled** for an **RO** instance (that is, an instance running as RO, not  MRO) with appropriate values. These are needed to monitor the physical devices (i.e. servers, OpenFlow switches, Stitching Entity switch) that are advertised through the RMs. An _*.example_ file is included to provide more insight. Note that 
+
 
 # Adding managed RMs
 
