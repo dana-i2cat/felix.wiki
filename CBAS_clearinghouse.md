@@ -1,22 +1,30 @@
+> [Home](home) > Configuration > CH > CBAS clearinghouse
+
+---
+
 ## Generating certificate for OMNI user
-* The user configured in omni_config file (default is bob) must be registered with CBAS through Expedient. For this purpose, follow these steps
-    * Log on Expedient as administrator (using username/password or certificate option)
-    * Go to 'Account -> Manage users'
-    * Input user details and press 'create user' button. In next screen it will be shown if new user has been created.
-* Log out of Expedient and log in as the new user (Let's assume bob) using username/password option
-* Go to 'Account -> Manage certificates'
- * Press 'Regenerate' to create a certificate and key pair. Download both the certificate and the certificate key. NOTE: Certificate key is not stored on the server and therefore can be downloaded only once.
- * After download, press 'Back' button
- * Now under 'Manage user bob's SSH keys' press 'Regenerate new key pair' in order to create SSH key pair for this user
- * Download and save Private and Public SSH keys
-* Place downloaded certificate (e.g., `bob-cert.pem`) and certificate key (e.g., `bob-key.pem`) under `~/.gcf/` folder
+
+The user configured in omni_config file (default is bob) must be registered with CBAS through Expedient. For this purpose, follow these steps:
+
+1. Log on Expedient as administrator (using username/password or certificate option)
+1. Go to '*Account > Manage users*'
+1. Input user details and press 'create user' button. In next screen it will be shown if new user has been created.
+1. Log out of Expedient and log in as the new user (Let's assume bob) using username/password option
+1. Go to '*Account > Manage certificates*'
+ 1. Press '*Regenerate*' to create a certificate and key pair. Download both the certificate and the certificate key. NOTE: Certificate key is not stored on the server and therefore can be downloaded only once.
+ 1. After download, press the '*Back*' button
+ 1. Now under '*Manage user bob's SSH keys*' press '*Regenerate new key pair*' in order to create SSH key pair for this user
+ 1. Download and save Private and Public SSH keys
+1. Place downloaded certificate (e.g., `bob-cert.pem`) and certificate key (e.g., `bob-key.pem`) under `~/.gcf/` folder
 
 ## Adding CBAS to trusted roots
+
 1. Add the certificate of the client's clearinghouse in the RM
   * Add it as a new `.gid` file (you pick the name) to the `trusted_roots` folder of vt_manager:
-   ```
-   cp -p <path_to_cbas>/deploy/trusted/certs/ca-cert.pem <path_to_ocf>/vt_manager/src/python/vt_manager/communication/geni/v3/trusted_roots/cbas-<organisation>.gid
-   ```
+      
+      ```
+      cp -p <path_to_cbas>/deploy/trusted/certs/ca-cert.pem <path_to_ocf>/vt_manager/src/python/vt_manager/communication/geni/v3/trusted_roots/cbas-<organisation>.gid
+      ```
   * **Note**: ensure that this file is unique, i.e. not previously saved under other name or coincident
 
 2. Add it as a new `.gid` file (you pick the name) to the `trusted_roots` folder of optin_manager:
@@ -84,5 +92,4 @@ python src/omni.py -f my_cbas -o -a $am_address/xmlrpc/geni/3/ -V 3 --debug \
 ```
 python src/omni.py -a $am_address/xmlrpc/geni/3/ -V3 -f my_cbas getslicecred "testXP" -o --slicecredfile ~/.gcf/mySliceCred.json
 ```
-OMNI does not overwrite existing files therefore it is recommended to delete slice credential file if it already exists before running above command.
-
+OMNI does not overwrite existing files, therefore it is recommended to delete the slice credential file if it already exists before running the above command.
