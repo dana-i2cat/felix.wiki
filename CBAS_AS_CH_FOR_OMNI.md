@@ -1,0 +1,88 @@
+## Generating certificate for OMNI user
+* The user configured in omni_config file (default is bob) must be registered with CBAS through Expedient. For this purpose, follow these steps
+    * Log on Expedient as administrator (using username/password or certificate option)
+    * Go to 'Account -> Manage users'
+    * Input user details and press 'create user' button. In next screen it will be shown if new user has been created.
+* Log out of Expedient and log in as the new user (Let's assume bob) using username/password option
+* Go to 'Account -> Manage certificates'
+ * Press 'Regenerate' to create a certificate and key pair. Download both the certificate and the certificate key. NOTE: Certificate key is not stored on the server and therefore can be downloaded only once.
+ * After download, press 'Back' button
+ * Now under 'Manage user bob's SSH keys' press 'Regenerate new key pair' in order to create SSH key pair for this user
+ * Download and save Private and Public SSH keys
+* Place downloaded certificate (e.g., `bob-cert.pem`) and certificate key (e.g., `bob-key.pem`) under `~/.gcf/` folder
+
+## Adding CBAS to trusted roots
+1. Add the certificate of the client's clearinghouse in the RM
+  * Add it as a new `.gid` file (you pick the name) to the `trusted_roots` folder of vt_manager:
+   ```
+   cp -p <path_to_cbas>/deploy/trusted/certs/ca-cert.pem <path_to_ocf>/vt_manager/src/python/vt_manager/communication/geni/v3/trusted_roots/cbas-<organisation>.gid
+   ```
+  * **Note**: ensure that this file is unique, i.e. not previously saved under other name or coincident
+
+2. Add it as a new `.gid` file (you pick the name) to the `trusted_roots` folder of optin_manager:
+    
+    ```
+   cp -p <path_to_cbas>/deploy/trusted/certs/ca-cert.pem <path_to_ocf>/optin_manager/src/python/openflow/optin_manager/geni/v3/trusted_roots/cbas-<organisation>.gid
+    ```
+
+  * **Note**: ensure that this file is unique, i.e. not previously saved under other name or coincident
+
+3. Append the MA's certificate to the Apache SSL file
+  * Take certificate from `<path_to_cbas>/deploy/trusted/certs/ma-cert.pem`
+  * Append it to the end of the `/etc/apache2/ssl.crt/ca_clients.crt` file
+  * Restart Apache
+
+## Retrieving credentials for OMNI user
+
+* Use `getusercred` command to retrieve user credentials and place them under `~/.gcf/` folder
+ * `python src/omni -f my_cbas --usercredfile ~/.gcf/bob-cred.xml -o getusercred`
+ * **NOTE** By using `-f my_cbas` option we are telling omni to use `my_cbas` framework configuration from `~/.gcf/omni_config` file
+
+### OMNI commands
+
+After your environment is properly set up and configured, you will be able to send requests against the GENI APIs of the FELIX RMs using OMNI as described in this section.
+
+Also, take care to change `$am_address/$endpoint` by:
+
+1. `$am_address`: the URI of each FELIX RM. This information is known to each Island Administrator
+1. `$endpoint`: path where the RM's GENIv3 server runs:
+ * RO, CRM, SDNRM, SERM: `/xmlrpc/geni/3/`
+ * TNRM: `/` (eiSoil-based RMs)
+
+See OMNI help for a list of supported commands. The following are few typical calls using the GENIv3 API to contact RO, CRM, SDNRM or SERM:
+
+```
+# Retrieve version and meta information of the RM
+python src/omni.py -f my_cbas -o -a $am_address/xmlrpc/geni/3/ -V 3 --debug \
+                   getversion 
+
+# Retrieve list of resources provided by the RM
+# (e.g. servers for CRM/VTAM, switches for SDNRM/OFAM)
+python src/omni.py -f my_cbas -o -a $am_address/xmlrpc/geni/3/ -V 3 --debug \
+                   --no-compress listresources
+
+# Create a slice and save its credentials under `~/.gcf/mySliceCred.json`
+python src/omni.py -f my_cbas -V3 createslice "testslice" \ 
+      "2015-12-31T15:00:00+01:00" --cred ~/.gcf/bob-cred.xml  \ 
+      --debug -o --slicecredfile ~/.gcf/mySliceCred.json
+
+# Retrieve contents (slivers) belonging to a given slice
+python src/omni.py -f my_cbas -V3 -o -a $am_address/xmlrpc/geni/3/ -V 3 --debug \
+                   describe "testslice" --cred ~/.gcf/bob-cred.xml
+
+# Reserve/Allocate resources within a slice.
+# (Parameter "--end-time" optional)
+python src/omni.py -f my_cbas -o -a $am_address/xmlrpc/geni/3/ -V 3 --debug \
+                   allocate "testslice" rspec-req.xml \
+                   --end-time=2014-04-12T23:20:50.52Z \
+                   --slicecredfile ~/.gcf/mySliceCred.json
+```
+
+**NOTE:**
+* Use `--cred ~/.gcf/bob-cred.xml` option where ever user credentials needed to be passed. User credentials can be obtained any time using `getusercred` command as explained above. In general user credentials are required for clearinghouse related operations, e.g., to create a slice etc. 
+* Use `--slicecredfile ~/.gcf/mySliceCred.json` option to pass slice credentials when calling AM API functions. Slice credentials can be obtained any time using `getslicecred` command, e.g., 
+```
+python src/omni.py -a $am_address/xmlrpc/geni/3/ -V3 -f my_cbas getslicecred "testXP" -o --slicecredfile ~/.gcf/mySliceCred.json
+```
+OMNI does not overwrite existing files therefore it is recommended to delete slice credential file if it already exists before running above command.
+
