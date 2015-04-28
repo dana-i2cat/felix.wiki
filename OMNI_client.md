@@ -24,8 +24,8 @@ To configure OMNI, you may follow the instructions in the above GCF website or d
 1. Uncompress in your remote server and place the files under `~/.gcf` (create the folder if it is not there yet).
 1. Modify the content of every line commented with "changeMe" to match the name of your organisation. Respect the format of the URN there.
 
-## Configuring and Running
-Please follow the [instructions](https://github.com/dana-i2cat/felix/wiki/CBAS_AS_CH_FOR_OMNI) if you choose to use CBAS as clearinghouse. However, if GENI clearinghouse is your choice then follow this [guide](https://github.com/dana-i2cat/felix/wiki/GCH_AS_CH_FOR_OMNI).
+#### Configuring and Running clearinghouse
+Please follow these [instructions](https://github.com/dana-i2cat/felix/wiki/CBAS_AS_CH_FOR_OMNI) if you choose CBAS as clearinghouse for OMNI. However, if GENI clearinghouse is your choice then follow this [guide](https://github.com/dana-i2cat/felix/wiki/GCH_AS_CH_FOR_OMNI).
 
 ### Sample RSpecs
 
