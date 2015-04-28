@@ -1,4 +1,4 @@
-> [Home](home) > Configuration > CH > CBAS clearinghouse
+> [Home](home) > Experimenting > CH > CBAS clearinghouse
 
 ---
 
