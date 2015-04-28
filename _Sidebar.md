@@ -15,3 +15,6 @@
             * [XEN server](https://github.com/dana-i2cat/felix/wiki/XEN_server_configuration)
 * **Experimenting**
     * [OMNI client](https://github.com/dana-i2cat/felix/wiki/OMNI_client)
+    * CH
+      * [CBAS](https://github.com/dana-i2cat/felix/wiki/CBAS_clearinghouse)
+      * [GENI](https://github.com/dana-i2cat/felix/wiki/GCF_clearinghouse)
