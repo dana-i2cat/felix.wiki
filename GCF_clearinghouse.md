@@ -1,4 +1,4 @@
-> [Home](home) > Configuration > CH > GCF clearinghouse
+> [Home](home) > Experimenting > CH > GCF clearinghouse
 
 ---
 
