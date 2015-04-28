@@ -10,6 +10,7 @@
             * [RO](https://github.com/dana-i2cat/felix/wiki/RO_configuration)
             * [SDN RM](https://github.com/dana-i2cat/felix/wiki/SDNRM_configuration)
             * [C RM](https://github.com/dana-i2cat/felix/wiki/CRM_configuration)
+            * [CBAS](https://github.com/dana-i2cat/felix/wiki/cbas)
         * **Infrastructure**
             * [XEN server](https://github.com/dana-i2cat/felix/wiki/XEN_server_configuration)
 * **Experimenting**
