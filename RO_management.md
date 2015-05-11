@@ -6,11 +6,22 @@ _**Disclaimer:** The following management manual assumes that configuration of t
 
 ## Basic Operations
 
-1. Execute special command in initscript:
-    
-    ```
-    /etc/init.d/felix-ro force-reload
-    ```
+The following shows typical usage for RO:
+
+```
+# Start
+/etc/init.d/felix-ro start
+
+# Stop
+/etc/init.d/felix-ro stop
+
+# Restart
+/etc/init.d/felix-ro restart
+
+# Clean database (peers are kept) and restart
+/etc/init.d/felix-ro force-reload
+```
+
 ## Troubleshooting
 
 ### Managing consistency
