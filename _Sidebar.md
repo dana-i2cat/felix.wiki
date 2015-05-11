@@ -13,6 +13,8 @@
             * [CBAS](https://github.com/dana-i2cat/felix/wiki/cbas)
         * **Infrastructure**
             * [XEN server](https://github.com/dana-i2cat/felix/wiki/XEN_server_configuration)
+    * **Management**
+        * [RO](https://github.com/dana-i2cat/felix/wiki/RO_management)
 * **Experimenting**
     * [OMNI client](https://github.com/dana-i2cat/felix/wiki/OMNI_client)
     * **CH**
