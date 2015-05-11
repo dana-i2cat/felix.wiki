@@ -14,7 +14,15 @@ RO retrieves information based on the resources advertised by its managed RMs. A
 
 If you find a message like _ObjectId(...) not found_ in a log or as an output returned by a GENIv3 method; please stop the RO, clean its database and restart it:
 
-1. Stop RO by "kill -9" on the correct process(es)
+1. Execute special command in initscript:
+    
+    ```
+    /etc/init.d/felix-ro force-reload
+    ```
+
+If this did not work or is not available in your deployment, do the following:
+
+1. Stop RO by`kill -9 $PID` on the correct process(es)
 1. Enter RO database. In a console:
 
     ```
