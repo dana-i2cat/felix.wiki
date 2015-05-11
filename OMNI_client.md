@@ -117,34 +117,46 @@ Several tags here as well to be customised to fit the parameters of the desired 
 #### SERM
 
 ```
-<?xml version="1.0" encoding="UTF-8"?>
-<rspec  xmlns="http://www.geni.net/resources/rspec/3"
-        xmlns:xs="http://www.w3.org/2001/XMLSchema-instance"
-        xmlns:openflow="http://www.geni.net/resources/rspec/ext/openflow/3"
-        xmlns:sharedvlan="http://www.geni.net/resources/rspec/ext/shared-vlan/1"
-        xmlns:stitch="http://hpn.east.isi.edu/rspec/ext/stitch/0.1"
-        xs:schemaLocation="http://hpn.east.isi.edu/rspec/ext/stitch/0.1/stitch-schema.xsd
-            http://www.geni.net/resources/rspec/3/request.xsd
-            http://www.geni.net/resources/rspec/ext/shared-vlan/1/request.xsd
-            http://www.geni.net/resources/rspec/ext/openflow/3/of-resv.xsd"
-        type="request">
-    <node client_id="urn:publicid:aist-se1"
-          component_manager_id="urn:publicid:IDN+AIST+authority+serm">
-        <interface client_id="urn:publicid:aist-se1:1">
-            <sharedvlan:link_shared_vlan name="urn:publicid:aist-se1:1+vlan"
-                                         vlantag="2000"/>
-        </interface>
-        <interface client_id="urn:publicid:aist-se1:2">
-            <sharedvlan:link_shared_vlan name="urn:publicid:aist-se1:2+vlan"
+<?xml version="1.1" encoding="UTF-8"?>
+<rspec type="request"
+       xmlns="http://www.geni.net/resources/rspec/3"
+       xmlns:sharedvlan="http://www.geni.net/resources/rspec/ext/shared-vlan/1"
+       xmlns:xs="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:felix="http://ict-felix.eu/serm_request"
+       xs:schemaLocation="http://www.geni.net/resources/rspec/3/request.xsd
+            http://www.geni.net/resources/rspec/ext/shared-vlan/1/request.xsd">
+
+    <node client_id="urn:publicid:IDN+fms:psnc:serm+datapath+00:00:00:00:00:00:00:01"
+          component_manager_id="urn:publicid:IDN+fms:psnc:serm+authority+cm">
+        <interface client_id="urn:publicid:IDN+fms:psnc:serm+datapath+00:00:00:00:00:00:00:01_1">
+            <sharedvlan:link_shared_vlan name="urn:publicid:IDN+fms:psnc:serm+datapath+00:00:00:00:00:00:00:01_1+vlan"
                                          vlantag="1000"/>
+        </interface>
+        <interface client_id="urn:publicid:IDN+fms:psnc:serm+datapath+00:00:00:00:00:00:00:01_2">
+            <sharedvlan:link_shared_vlan name="urn:publicid:IDN+fms:psnc:serm+datapath+00:00:00:00:00:00:00:01_2+vlan"
+                                         vlantag="2000"/>
+         </interface>
+        <interface client_id="urn:publicid:IDN+fms:psnc:serm+datapath+00:00:00:00:00:00:00:01_1">
+            <sharedvlan:link_shared_vlan name="urn:publicid:IDN+fms:psnc:serm+datapath+00:00:00:00:00:00:00:01_1+vlan"
+                                         vlantag="3100"/>
+        </interface>
+        <interface client_id="urn:publicid:IDN+fms:psnc:serm+datapath+00:00:00:00:00:00:00:01_4">
+            <sharedvlan:link_shared_vlan name="urn:publicid:IDN+fms:psnc:serm+datapath+00:00:00:00:00:00:00:01_4+vlan"
+                                         vlantag="4000"/>
         </interface>
     </node>
 
-    <link client_id="urn:publicid:aist-se1:1-2">
+    <link client_id="urn:publicid:IDN+fms:psnc:serm+datapath+00:00:00:00:00:00:00:01_1_00:00:00:00:00:00:00:01_2">
         <component_manager name="urn:publicid:IDN+AIST+authority+serm"/>
         <link_type name="urn:felix+vlan_trans"/>
-        <interface_ref client_id="urn:publicid:aist-se1:1"/>
-        <interface_ref client_id="urn:publicid:aist-se1:2"/>
+        <interface_ref client_id="urn:publicid:IDN+fms:psnc:serm+datapath+00:00:00:00:00:00:00:01_1" felix:vlan="1000"/>
+        <interface_ref client_id="urn:publicid:IDN+fms:psnc:serm+datapath+00:00:00:00:00:00:00:01_2" felix:vlan="2000"/>
+     </link>
+      <link client_id="urn:publicid:IDN+fms:psnc:serm+datapath+00:00:00:00:00:00:00:01_1_00:00:00:00:00:00:00:01_4">
+        <component_manager name="urn:publicid:IDN+AIST+authority+serm"/>
+        <link_type name="urn:felix+vlan_trans"/>
+        <interface_ref client_id="urn:publicid:IDN+fms:psnc:serm+datapath+00:00:00:00:00:00:00:01_1" felix:vlan="3100"/>
+        <interface_ref client_id="urn:publicid:IDN+fms:psnc:serm+datapath+00:00:00:00:00:00:00:01_4" felix:vlan="4000"/>
     </link>
 </rspec>
 ```
