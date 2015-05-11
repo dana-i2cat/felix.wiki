@@ -4,6 +4,13 @@
 
 _**Disclaimer:** The following management manual assumes that configuration of the whole software has been done according to the configuration manual._
 
+## Basic Operations
+
+1. Execute special command in initscript:
+    
+    ```
+    /etc/init.d/felix-ro force-reload
+    ```
 ## Troubleshooting
 
 ### Managing consistency
