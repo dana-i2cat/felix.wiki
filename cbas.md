@@ -1,5 +1,8 @@
 #Installation guide
 
+## Source code
+C-BAS source code is available [here](https://github.com/EICT/C-BAS.git) for download. 
+
 ## Dependencies
 
 ### Linux packages
