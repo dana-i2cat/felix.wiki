@@ -69,11 +69,11 @@ mongo
 
 #### Invalid URN and HRN shown in _Account/Manage certificates_ (Expedient)
 
-* Remove every database file under `deploy` folder:
+* Stop CBAS, remove every database file under `deploy` folder and re-run the server:
 
    ```
 # Move to path where CBAS is installed
 cd /opt/felix/cbas
 # Remove every .db file under deploy/
-rm /deploy/*.db
+rm deploy/*.db
    ```
