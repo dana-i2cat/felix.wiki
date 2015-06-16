@@ -33,6 +33,9 @@ sh test/creds/gen-certs.sh
 * Copy credentials to Expedient's FAPI credentials directory, i.e.
 
    ```
+# Move to path where CBAS is installed
+cd /opt/felix/cbas
+# Copy newly generated credentials
 cp test/creds/expedient* /opt/felix/ocf/expedient/src/python/expedient/clearinghouse/fapi/creds/
    ```
 
@@ -45,5 +48,18 @@ Note that sometimes the output is only given to the log in `log/eisoil.log`.
 ### Test drive
 
 * You may run the `xx_tests.py` scripts under the `test/unit` foler to make sure everything works fine.
+
+    **NOTE**: Some tests can only be successfully ran once. If some tests fail, delete the `ohouse` database inside mongo and run the test again.
+
+   ```
+# Access MongoDB
+mongo
+# Set into proper database
+>>> use ohouse
+# Delete database
+>>> db.dropDatabase()
+   ```
+
+
 * Now login to Expedient using username & password and download your certificate & private key available under the "*Account > Manage certificates*" section.
 * Once you have the certificate and private key downloaded, log out of Expedient and log in again choosing the "*Certificate-based login*" option.
