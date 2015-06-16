@@ -11,28 +11,37 @@ The configuration file is located at `expedient/src/python/expedient/clearinghou
 ###General parameters
 
 | FLAG | Values | Comments |
-|:-----------|------------:|:------------:|
+|:-----------:|:------------:|:------------:|
 | `ISLAND_NAME`       | String | Island/testbed name. Shown on the upper right corner of the Web frontend
 | `SITE_DOMAIN`       | String | Expedient host domain name
 
 ###Root (Island Manager) account information
 | FLAG | Values | Comments |
-|:-----------|------------:|:------------:|
+|:-----------:|:------------:|:------------:|
 | `ROOT_USERNAME`       | String | Expedient's root username (**Note: this does not create a superuser account in Django. You will be requested to do that in the last step of the installation**)
 | `ROOT_PASSWORD`       | String | Expedient's root password
 | `ROOT_EMAIL`       | String | Expedient's root email. **This mail will be used to send notifications**
 
 ###Database parameters
 | FLAG | Values | Comments |
-|:-----------|------------:|:------------:|
+|:-----------:|:------------:|:------------:|
 | `DATABASE_USER`       | String | MySQL username
 | `DATABASE_PASSWORD`       | String | MySQL password
 | `DATABASE_HOST`       | String | MySQL host (e.g. 127.0.0.1)
 | `DATABASE_NAME`       | String | Expedient database name.
 
+###Clearinghouse parameters
+| FLAG | Values | Comments |
+|:-----------:|:------------:|:------------:|
+| `ENABLE_CBAS`       | `True`/`False` | Enable use of CBAS in Expedient
+| `CBAS_DEBUG`       | `True`/`False` | Enable debug level in logging
+| `CBAS_HOST_IP`       | String | Host where CBAS is running (default: 127.0.0.1)
+| `CBAS_HOST_PORT`       | String | Port where CBAS is running (default: 8008)
+| `CBAS_HOST_NAME`       | String | Hostname where CBAS is running (default: cbas.localhost)
+
 ###LDAP support
 | FLAG | Values | Comments |
-|:-----------|------------:|:------------:|
+|:-----------:|:------------:|:------------:|
 | `ENABLE_LDAP_BACKEND`       | `True`/`False` | Enable LDAP Backend for user authentication in coexistance or not with the MySQL users. Requires `AUTH_LDAP_BIND_PASSWORD` and  `AUTH_LDAP_BIND_DN` to be correctly setup
 | `AUTH_LDAP_BIND_PASSWORD`       | String | LDAP BIND DN password
 | `AUTH_LDAP_BIND_DN`       | String | LDAP BIND DN. Example `AUTH_LDAP_BIND_DN="uid=changeme,ou=admins,dc=fp7-ofelia,dc=eu"`
@@ -44,7 +53,7 @@ The configuration file is located at `expedient/src/python/expedient/clearinghou
 When **setting your own LDAP server** you should also take a look to the [`defaultsettings/ldapSettings.py`](https://github.com/dana-i2cat/felix/blob/ocf/expedient/src/python/expedient/clearinghouse/defaultsettings/ldapSettings.py) file and update it accordingly. Some values are as follows:
 
 | FLAG | Values | Comments |
-|:-----------|------------:|:------------:|
+|:-----------:|:------------:|:------------:|
 | `AUTH_LDAP_SERVER_URI`       | String | The URI for your LDAP server. You may use a normal IP, a registered domain or use your own identifying string (setting the equivalence under `/etc/hosts`). Example: `AUTH_LDAP_SERVER_URI = "ldap://ldap.your-organization.eu:389"`
 | `AUTH_LDAP_USER_SEARCH`       | LDAPSearch with DN | Triplet that defines: <ol><li>*LDAP path* (DN) to search within (e.g. "ou=users,dc=your-organization,dc=eu")</li><li>search scope</li><li>filter to look for each user (e.g. `"(uid=%(user)s)"`)</li></ol>
 
