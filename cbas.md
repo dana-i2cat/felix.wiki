@@ -23,6 +23,12 @@ Python dependencies can then be installed using `pip install -r requirements.txt
 * Change CBAS host name in file `src/plugins/flaskrpcs/plugin.py` (line #19, under the config key `flask.cbas_hostname`)
 * Generate certificates by running script available at `test/creds/gen-certs.sh`.
 
+   ```
+# Move to path where CBAS is installed
+cd /opt/felix/cbas
+# Run script from there
+sh test/creds/gen-certs.sh
+   ```
     **IMPORTANT**: When asked for CBAS hostname/authority, provide the same input as you gave in above step
 * Copy credentials to Expedient's FAPI credentials directory, i.e.
 
