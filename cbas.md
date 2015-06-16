@@ -62,6 +62,18 @@ mongo
 >>> db.dropDatabase()
    ```
 
-
 * Now login to Expedient using username & password and download your certificate & private key available under the "*Account > Manage certificates*" section.
 * Once you have the certificate and private key downloaded, log out of Expedient and log in again choosing the "*Certificate-based login*" option.
+
+## Troubleshooting
+
+#### Invalid URN and HRN shown in _Account/Manage certificates_ (Expedient)
+
+* Remove every database file under `deploy` folder:
+
+   ```
+# Move to path where CBAS is installed
+cd /opt/felix/cbas
+# Remove every .db file under deploy/
+rm /deploy/*.db
+   ```
