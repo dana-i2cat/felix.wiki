@@ -47,7 +47,7 @@ Note that sometimes the output is only given to the log in `log/eisoil.log`.
 
 ### Test drive
 
-* You may run the `xx_tests.py` scripts under the `test/unit` foler to make sure everything works fine.
+* You may run the `xx_tests.py` scripts under the `test/unit` folder to make sure everything works fine.
 
     **NOTE**: Some tests can only be successfully ran once. If some tests fail, delete the `ohouse` database inside mongo and run the test again.
 
