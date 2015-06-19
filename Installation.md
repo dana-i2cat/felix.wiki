@@ -118,6 +118,25 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
 
 Please have a look to the wiki *Configuration* section for detailed component configuration.
 
+## Running
+
+1. **Expedient**, **SDN RM (Opt-in)**, **C RM (VT manager)** run by default if Apache is running.
+1. **RO**/**MRO** needs to be started via its corresponding UNIX init script:
+
+    ```
+    # Starting RO
+    /etc/init.d/felix-ro start
+    # Starting MRO
+    /etc/init.d/felix-mro start
+    ```
+
+    _(In case the init script was not found under `/etc/init.d/`, create there a symbolic link to the proper init scritp: `felix-ro` -> `modules/resource/orchestrator/deploy/bin/felix-ro.sh` or `felix-mro` -> `modules/resource/orchestrator/deploy/bin/felix-mro.sh`)_
+1. **OXAD** is also to be started via its corresponding UNIX init script:
+
+    ```
+    /etc/init.d/oxad start
+    ```
+
 ## References
 
 * [1] <https://github.com/fp7-ofelia/pypelib/wiki/>
