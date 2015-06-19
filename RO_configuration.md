@@ -14,12 +14,12 @@ Some settings must be changed:
 
 * `ro.conf`:
  * In section `[master_ro]`:
-  * Set `mro_enabled = True`
+   * Set `mro_enabled = True`
  * In section `[monitoring]`:
-  * Set `address` and `port` to proper values, pointing to MMS. Example: 127.0.0.1, 18448
+   * Set `address` and `port` to proper values, pointing to MMS. Example: 127.0.0.1, 18448
 * `flask.conf`:
  * In section `[general]`:
-  * Set `host` and `port` to proper values, pointing to MRO. Example: 127.0.0.1, 18440
+   * Set `host` and `port` to proper values, pointing to MRO. Example: 127.0.0.1, 18440
 
 ## Configuration for RO
 
