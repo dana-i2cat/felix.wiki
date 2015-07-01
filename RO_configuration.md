@@ -29,21 +29,29 @@ The default settings files (`flask.conf`, `geniv3.conf`, `log.conf`, `ro.conf`) 
 
 The files `crm.json`, `sdnrm.json` and `serm.json` **must be filled** for an **RO** instance (that is, an instance running as RO, not  MRO) with appropriate values. These are needed to monitor the physical devices (i.e. servers, OpenFlow switches, Stitching Entity switch) that are advertised through the RMs. An _*.example_ file is included to provide more insight. Note that 
 
-# Adding managed RMs
+# Adding managed RMs/ROs
 
-The RO keeps a list of RMs (peers). This list is used to steer the experimenter requests and also to peridically update the resources.
+The MRO and RO keep a list of peers (typically, ROs for MRO and RMs for RO). This list is used to steer the experimenter requests and also to peridically update the resources.
 
 The data can be inserted either by the ``manage.py`` script or using the ``configure_rms.sh`` interactive script:
 
 1. Using the interactive script:
   * ``cd modules/resource/orchestrator/deploy``
   * ``./configure_rms.sh``
+    * There are four types of resources to choose from: _c_, _sdn_, _se_, _tn_, _ro_ (the latter one bing used only in MRO)
+    ```
+    # ./configure_rms.sh 
+Configuring Resource Orchestrator...
+Filling database with config entries...
+
+Choose the RM to configure [c,sdn,se,tn,ro] (any other to quit):
+    ```
 1. Using directly the admin script:
   * ``cd modules/resource/orchestrator/src/admin/db``
   * You may add, delete or dump entries so that RO can communicate with your RMs:
     *  Syntax: ``python manage.py [add_route_entry|delete_route_entry|dump] [params]``
       * Parameters (only for add/delete):
-        * ``$type`` can be one of _virtualisation_, _sdn_networking_, _stitching_entity_ or _transport_network_
+        * ``$type`` can be one of _virtualisation_, _sdn_networking_, _stitching_entity_, _transport_network_ or _island\_ro_ (the latter one being used only in MRO)
         * ``$host_ip``, ``$host_port`` is the IP and port where the RM is listening
         * ``$protocol`` is usually _https_ or _http_
         * ``$am_type``, ``$am_version``, usually set to type _geni_ and version _3_
