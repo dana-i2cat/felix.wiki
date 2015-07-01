@@ -61,14 +61,16 @@ Choose the RM to configure [c,sdn,se,tn,ro] (any other to quit):
     *  Adding entry:
 
       ```
-      python manage.py add_route_entry -t "$type" -a "$host_ip" -p "$host_port" \
-      --protocol "$protocol" --endpoint "$endpoint" --am_type "$am_type" --am_version $am_version
+      python manage.py add_route_entry -t "$type" -a "$host_ip" \
+      -p "$host_port" --protocol "$protocol" --endpoint "$endpoint" \
+      --am_type "$am_type" --am_version $am_version
       ```
     * Removing entry:
 
       ```
-      python manage.py delete_route_entry -t "$type" -a "$host_ip" -p "$host_port" \
-      --protocol "$protocol" --endpoint "$endpoint" --am_type "$am_type" --am_version $am_version
+      python manage.py delete_route_entry -t "$type" -a "$host_ip" \
+      -p "$host_port" --protocol "$protocol" --endpoint "$endpoint" \
+      --am_type "$am_type" --am_version $am_version
       ```
     *  Dumping all entries:
 
