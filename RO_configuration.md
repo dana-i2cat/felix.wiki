@@ -38,15 +38,15 @@ The data can be inserted either by the ``manage.py`` script or using the ``confi
 1. Using the interactive script:
   * ``cd modules/resource/orchestrator/deploy``
   * ``./configure_rms.sh``
-    * There are four types of resources to choose from: _c_, _sdn_, _se_, _tn_, _ro_ (the latter one bing used only in MRO)
+    * There are four types of resources to choose from: _c_, _sdn_, _se_, _tn_, _ro_ (the latter one being used only in MRO):
 
-      ```
-      # ./configure_rms.sh 
+    ```
+# ./configure_rms.sh 
 Configuring Resource Orchestrator...
 Filling database with config entries...
-
 Choose the RM to configure [c,sdn,se,tn,ro] (any other to quit):
-      ```
+    ```
+
 1. Using directly the admin script:
   * ``cd modules/resource/orchestrator/src/admin/db``
   * You may add, delete or dump entries so that RO can communicate with your RMs:
