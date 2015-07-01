@@ -39,13 +39,14 @@ The data can be inserted either by the ``manage.py`` script or using the ``confi
   * ``cd modules/resource/orchestrator/deploy``
   * ``./configure_rms.sh``
     * There are four types of resources to choose from: _c_, _sdn_, _se_, _tn_, _ro_ (the latter one bing used only in MRO)
-    ```
-    # ./configure_rms.sh 
+
+      ```
+      # ./configure_rms.sh 
 Configuring Resource Orchestrator...
 Filling database with config entries...
 
 Choose the RM to configure [c,sdn,se,tn,ro] (any other to quit):
-    ```
+      ```
 1. Using directly the admin script:
   * ``cd modules/resource/orchestrator/src/admin/db``
   * You may add, delete or dump entries so that RO can communicate with your RMs:
@@ -57,9 +58,23 @@ Choose the RM to configure [c,sdn,se,tn,ro] (any other to quit):
         * ``$am_type``, ``$am_version``, usually set to type _geni_ and version _3_
         * ``$endpoint`` URI where the API is exposed, e.g. _/xmlrpc/geni/3/_
         * Others: ``--user``, ``--password`` may be added iff needed to provide BasicAuth
-    *  Adding entry: ``python manage.py add_route_entry -t "$type" -a "$host_ip" -p "$host_port" --protocol "$protocol" --endpoint "$endpoint" --am_type "$am_type" --am_version $am_version``
-    * Removing entry: ``python manage.py delete_route_entry -t "$type" -a "$host_ip" -p "$host_port" --protocol "$protocol" --endpoint "$endpoint" --am_type "$am_type" --am_version $am_version``
-    *  Dumping all entries: ``python manage.py dump``
+    *  Adding entry:
+
+      ```
+      python manage.py add_route_entry -t "$type" -a "$host_ip" -p "$host_port" \
+      --protocol "$protocol" --endpoint "$endpoint" --am_type "$am_type" --am_version $am_version
+      ```
+    * Removing entry:
+
+      ```
+      python manage.py delete_route_entry -t "$type" -a "$host_ip" -p "$host_port" \
+      --protocol "$protocol" --endpoint "$endpoint" --am_type "$am_type" --am_version $am_version
+      ```
+    *  Dumping all entries:
+
+      ```
+      python manage.py dump
+      ```
 
 ## SFA and GENI procedures
 
