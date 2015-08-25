@@ -24,12 +24,12 @@ Python dependencies can then be installed using `pip install -r requirements.txt
     * The `deploy/config.json.example` to `deploy/config.json` 
     * The `deploy/registry.json.example` to `deploy/registry.json` 
     * The `deploy/supplementary_fields.json.example` to `deploy/supplimentary_fields.json` 
-* Change CBAS host name 
+* Change C-BAS host name 
    * In Expedient's `localsettings.py` file (see [Clearinghouse parameters in Expedient](https://github.com/dana-i2cat/felix/wiki/GUI_configuration#clearinghouse-parameters))
 * Generate certificates by running script available at `test/creds/gen-certs.sh`.
 
    ```
-# Move to path where CBAS is installed
+# Move to path where C-BAS is installed
 cd /opt/felix/cbas
 # Run script from there
 sh test/creds/gen-certs.sh
@@ -38,7 +38,7 @@ sh test/creds/gen-certs.sh
 * Copy credentials to Expedient's FAPI credentials directory, i.e.
 
    ```
-# Move to path where CBAS is installed
+# Move to path where C-BAS is installed
 cd /opt/felix/cbas
 # Copy newly generated credentials
 cp test/creds/expedient* /opt/felix/ocf/expedient/src/python/expedient/clearinghouse/fapi/creds/
@@ -68,14 +68,17 @@ mongo
 * Now login to Expedient using username & password and download your certificate & private key available under the "*Account > Manage certificates*" section.
 * Once you have the certificate and private key downloaded, log out of Expedient and log in again choosing the "*Certificate-based login*" option.
 
+## C-BAS Admin Tool
+In order to facilitate administrative tasks for C-BAS, a Java based application has been provided [here](https://github.com/EICT/C-BAS/wiki/Admin-Tool)
+
 ## Troubleshooting
 
 #### Invalid URN and HRN shown in _Account/Manage certificates_ (Expedient)
 
-* Stop CBAS, remove every database file under `deploy` folder and re-run the server:
+* Stop C-BAS, remove every database file under `deploy` folder and re-run the server:
 
    ```
-# Move to path where CBAS is installed
+# Move to path where C-BAS is installed
 cd /opt/felix/cbas
 # Remove every .db file under deploy/
 rm deploy/*.db
