@@ -11,6 +11,10 @@ C-BAS source code is available [here](https://github.com/EICT/C-BAS.git) for dow
 * `python-pip`, `python-dev` and `libffi-dev` (required to install Python packages in the next step)
 * `xmlsec1` (used to digitally sign XML documents)
 
+For Debian and Ubuntu distributions following command should install above packages
+
+`apt-get install swig mongodb python-pip python-dev libffi-dev xmlsec1 git`
+
 ### Python packages
 Python dependencies can then be installed using `pip install -r requirements.txt`.  
 
@@ -20,9 +24,7 @@ Python dependencies can then be installed using `pip install -r requirements.txt
     * The `deploy/config.json.example` to `deploy/config.json` 
     * The `deploy/registry.json.example` to `deploy/registry.json` 
     * The `deploy/supplementary_fields.json.example` to `deploy/supplimentary_fields.json` 
-* Change CBAS host name
-   * In file `src/plugins/flaskrpcs/plugin.py` (line #19, under the config key `flask.cbas_hostname`)
-   * In file `deploy/registry.json` (lines #27, #34 under the config key `service_urn`)
+* Change CBAS host name 
    * In Expedient's `localsettings.py` file (see [Clearinghouse parameters in Expedient](https://github.com/dana-i2cat/felix/wiki/GUI_configuration#clearinghouse-parameters))
 * Generate certificates by running script available at `test/creds/gen-certs.sh`.
 
