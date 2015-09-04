@@ -68,6 +68,19 @@ mongo
 * Now login to Expedient using username & password and download your certificate & private key available under the "*Account > Manage certificates*" section.
 * Once you have the certificate and private key downloaded, log out of Expedient and log in again choosing the "*Certificate-based login*" option.
 
+## Additional configuration
+* After running the CBAS server, you may wish to configure the CBAS standalone server (e.g. its listening port).
+
+   ```
+# Move to path where C-BAS is installed
+cd /opt/felix/cbas
+# Copy root and cert key into the root path
+cp admin/*pem .
+# Fire the configuration client and modify keys according
+# to your setup (e.g. [04] flask.app_port)
+python admin/config_client.py --interactive
+   ```
+
 ## C-BAS Admin Tool
 In order to facilitate administrative tasks for C-BAS, a Java based application has been provided [here](https://github.com/EICT/C-BAS/wiki/Admin-Tool)
 
