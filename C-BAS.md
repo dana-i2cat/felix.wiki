@@ -72,13 +72,11 @@ mongo
 * After running the CBAS server, you may wish to configure the CBAS standalone server (e.g. its listening port).
 
    ```
-# Move to path where C-BAS is installed
-cd /opt/felix/cbas
-# Copy root and cert key into the root path
-cp admin/*pem .
+# Move to admin folder under C-BAS root
+cd /opt/felix/cbas/admin
 # Fire the configuration client and modify keys according
 # to your setup (e.g. [04] flask.app_port)
-python admin/config_client.py --interactive
+python config_client.py --interactive
    ```
 
 ## C-BAS Admin Tool
