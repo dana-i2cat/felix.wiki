@@ -219,3 +219,103 @@ a template file `l1vm.qcow2` is generated in `/mnt/l1vm/template` directory.
         # /bin/dd block size(bs) for copy operations
         OXA_FILEHD_DD_BS_KB=32
 
+
+### 2.3.6 Register KVM-OXAD to KVM-VT (at KVM-VT node)
+
+    Note: Values should be changed to fit your environment.
+    The followings are an example of settings.
+
+    mysql -u root -p ocf__vt_manager
+
+- Register KVM-OXAD
+
+        INSERT INTO vt_manager_vtserver VALUES (\
+            1,        /* id: ID of KVM-OXAD, must be unique */ \
+            0,        /* available: KVM-OXAD is available or not, 1 is available */ \
+            1,        /* enabled: KVM-OXAD is enable or not, 1 is enable */ \
+            'test1',  /* name: Name of KVM-OXAD */ \
+            'uuid1',  /* uuid: UUID of KVM-OXAD */ \
+            'Linux',  /* operatingSystemType: OS type running KVM-OXAD */ \
+            'Ubuntu', /* operatingSystemDistribution: OS distribution type running KVM-OXAD */ \
+            '14.04',  /* operatingSystemVersion: OS version running KVM-OXAD */ \
+            'kvm',    /* virtTech: Hypervisor type of KVM-OXAD, must be 'kvm' for KVM-OXAD */ \
+            1,        /* numberOfCPUs: Number of CPUs in KVM-OXAD node */ \
+            2000,     /* CPUFrequency: CPU clock (units in MHz) of KVM-OXAD node */ \
+            1024,     /* memory: Memory (units in MB) of KVM-OXAD node */ \
+            1024,     /* discSpaceGB: Disk size (units in GB) of KVM-OXAD node */ \
+            'http://172.21.100.11:9229/',      /* agentURL: URL of KVM-OXAD */ \
+            'PLEASE_SET_PASSWORD_OF_KVM_OXAD', /* agentPassword: Password to access the URL */ \
+            'http://172.21.100.11:9229/'       /* url: URL of KVM-OXAD node, normally same as agentURL */);
+
+- Register KVM-OXAD as KVM hypervisor
+
+        INSERT INTO vt_manager_kvmserver VALUES (\
+            1 /* vtserver_ptr_id: ID of KVM-OXAD, must be same as vt_manager_vtserver.id */);
+
+- Register IP address range to allocate to user VM
+
+        INSERT INTO vt_manager_ip4range VALUES (\
+            1,                 /* id: ID of the range, must be unique */ \
+            'ip1',             /* name: Name of the range */
+            1,                 /* isGlobal: 1 if the range is global IP, 0 is local */ \
+            '192.168.123.2',   /* startIp: Start IP address the range */ \
+            '192.168.123.254', /* endIp: End IP address the range */ \
+            '255.255.255.0',   /* netMask: Subnet mask of the range */ \
+            '192.168.123.1',   /* gw: Gateway of the range */ \
+            '10.1.100.1',      /* dns1: DNS address for the range (optional) */ \
+            '8.8.8.8',         /* dns2: Secondary DNS address for the range (optional) */ \
+            '192.168.123.2',   /* nextAvailableIp: Next allocatable IP address */ \
+            253                /* numberOfSlots: Number of IP addresses of the range */ \);
+
+- Register MAC address range to allocate to user VM
+
+        INSERT INTO vt_manager_macrange VALUES (\
+            1,                   /* id: ID of the range, must be unique */ \
+            'mac1',              /* name: Name of the range, must be unique */ \
+            1,                   /* isGlobal: 1 if the range is global MAC, 0 is local */ \
+            '52:54:01:00:00:01', /* startMac: Start MAC address the range */ \
+            '52:54:01:00:00:ff', /* endMac: End MAC address the range */ \
+            '52:54:01:00:00:02', /* nextAvailableMac: Next allocatable MAC address */ \
+            254                  /* numberOfSlots: Number of MAC addresses of the range */);
+
+- Register MAC address of a bridge of KVM-OXAD node as a slot
+
+        INSERT INTO vt_manager_macslot VALUES (\
+            1001,                /* id: ID of the slot, must be unique */ \
+            '52:54:01:00:00:01', /* mac: MAC address of the slot */ \
+            1,                   /* macRange_id: ID of the range, must be same as vt_manager_macrange.id */ \
+            1,                   /* isExcluded: 1 if this slot is excluded from allocation, 0 otherwise */ \
+            'comment'            /* comment: Comment of the slot */ );
+
+- Register a bridge of KVM-OXAD node to provide for user VM
+
+        INSERT INTO vt_manager_networkinterface VALUES (\
+            101,    /* id: ID of the interface, must be unique */ \
+            'brx0', /* name: Interface name, must be same as actual interface */ \
+            1001,   /* mac_id: MAC address slot of the interface, must be same as vt_manager_macslot.id */ \
+            1,      /* isMgmt: 1 if this interface is used for management, 0 otherwise */ \
+            1,      /* isBridge: 1 if this interface is bridge, 0 is actual NIC */ \
+            'brx0', /* switchID: Switch name, must be same as vt_manager_networkinterface.name if this interface is bridge */ \
+            1,      /* port: Number of port on this interface, normally 1 */ \
+            1       /* idForm: currently unused */);
+
+- Allocate a bridge to KVM-OXAD node as an interface
+
+        INSERT INTO vt_manager_vtserver_networkInterfaces VALUES (\
+            1,  /* id: ID of the allocation, must be unique */ \
+            1,  /* vtserver_id: ID of the KVM-OXAD, must be same as vt_manager_vtserver.id */ \
+            101 /* networkinterface_id: ID of the interface, must be same as vt_manager_networkinterface.id */ );
+
+
+- Allocate the IP address ranges to KVM-OXAD node
+
+        INSERT INTO vt_manager_vtserver_subscribedIp4Ranges VALUES (\
+        1, /* id: ID of the allocation, must be unique */
+        1, /* vtserver_id: ID of the KVM-OXAD, must be same as vt_manager_vtserver.id*/
+        1  /* ip4range_id: ID of IP address range to allocate, must be same as vt_manager_ip4range.id*/ );
+
+
+# 3. Additional notes
+
+Please have a look to Manuals [https://github.com/dana-i2cat/felix/wiki]
+for further component configuration.
