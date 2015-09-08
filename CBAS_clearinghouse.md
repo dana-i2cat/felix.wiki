@@ -93,3 +93,18 @@ python src/omni.py -f my_cbas -o -a $am_address/xmlrpc/geni/3/ -V 3 --debug \
 python src/omni.py -a $am_address/xmlrpc/geni/3/ -V3 -f my_cbas getslicecred "testXP" -o --slicecredfile ~/.gcf/mySliceCred.json
 ```
 OMNI does not overwrite existing files, therefore it is recommended to delete the slice credential file if it already exists before running the above command.
+
+### Troubleshooting
+
+#### Cannot create slice credential
+
+If you cannot obtain a credential after using the `createslice` command and you see a message similar to "_INFO    : Slice Authority is urn:publicid:IDN+cbas.i2cat.net+authority+sa https://localhost:8008/sa/1_", then the CBAS database may have old entries that shall be removed. For that, write the following:
+
+```
+# Access MongoDB
+mongo
+# Set into proper database
+>>> use ohouse
+# Delete conflicting collection
+>>> db.endpoint.drop()
+```
