@@ -2,48 +2,65 @@
 
 ---
 
-## Generating certificate for OMNI user
+## Preparing the OMNI user, adding to default project and getting its credentials
 
-The user configured in omni_config file (default is bob) must be registered with CBAS through Expedient. For this purpose, follow these steps:
+The user configured in omni_config file (default is '*bob*') must be registered with CBAS through Expedient. For this purpose, follow these steps:
 
 1. Log on Expedient as administrator (using username/password or certificate option)
 1. Go to '*Account > Manage users*'
 1. Input user details and press 'create user' button. In next screen it will be shown if new user has been created.
-1. Log out of Expedient and log in as the new user (Let's assume bob) using username/password option
+1. Log out of Expedient and log in as the new user (let's assume '*bob*') using username/password option
 1. Go to '*Account > Manage certificates*'
- 1. Press '*Regenerate*' to create a certificate and key pair. Download both the certificate and the certificate key. NOTE: Certificate key is not stored on the server and therefore can be downloaded only once.
+ 1. Press '*Regenerate*' to create a certificate and key pair. Download both the certificate and the certificate key. **NOTE**: Certificate key is not stored on the server and therefore can be downloaded only once.
  1. After download, press the '*Back*' button
  1. Now under '*Manage user bob's SSH keys*' press '*Regenerate new key pair*' in order to create SSH key pair for this user
  1. Download and save Private and Public SSH keys
 1. Place downloaded certificate (e.g., `bob-cert.pem`) and certificate key (e.g., `bob-key.pem`) under `~/.gcf/` folder
-
+1. Add the new user (and any other) to the '*default*' project
+ 1. Run the java admin tool of CBAS in a X11-enabled environment:
+  ```
+java -jar <path_to_cbas>/javaadmintool/bin/admintool.jar
+  ```
+ 1. Create a new project called '*default*'
+ 1. Add the new users (and any other able to create slices) to the project
+ 1. Change the role of the new user (or any other) to '*ADMIN*'
+ 
 ## Adding CBAS to trusted roots
 
-1. Add the certificate of the client's clearinghouse in the RM
+1. Add the certificates of the client's clearinghouse, CA and MA to the **RMs** (CRM, SDNRM)
   * Add it as a new `.gid` file (you pick the name) to the `trusted_roots` folder of vt_manager:
       
       ```
-      cp -p <path_to_cbas>/deploy/trusted/certs/ca-cert.pem <path_to_ocf>/vt_manager/src/python/vt_manager/communication/geni/v3/trusted_roots/cbas-<organisation>.gid
+      # CRM
+      cp -p <path_to_cbas>/deploy/trusted/certs/ch-cert.pem <path_to_ocf>/vt_manager/src/python/vt_manager/communication/geni/v3/trusted_roots/felix-<organisation>-cbas-ch.gid
+      cp -p <path_to_cbas>/deploy/trusted/certs/ca-cert.pem <path_to_ocf>/vt_manager/src/python/vt_manager/communication/geni/v3/trusted_roots/felix-<organisation>-cbas-ca.gid
+      cp -p <path_to_cbas>/deploy/trusted/certs/ma-cert.pem <path_to_ocf>/vt_manager/src/python/vt_manager/communication/geni/v3/trusted_roots/felix-<organisation>-cbas-ma.gid
+      # SDNRM
+      cp -p <path_to_cbas>/deploy/trusted/certs/ch-cert.pem <path_to_ocf>/optin_manager/src/python/openflow/optin_manager/geni/v3/trusted_roots/felix-<organisation>-cbas-ch.gid
+      cp -p <path_to_cbas>/deploy/trusted/certs/ca-cert.pem <path_to_ocf>/optin_manager/src/python/openflow/optin_manager/geni/v3/trusted_roots/felix-<organisation>-cbas-ca.gid
+      cp -p <path_to_cbas>/deploy/trusted/certs/ma-cert.pem <path_to_ocf>/optin_manager/src/python/openflow/optin_manager/geni/v3/trusted_roots/felix-<organisation>-cbas-ma.gid
       ```
   * **Note**: ensure that this file is unique, i.e. not previously saved under other name or coincident
 
-2. Add it as a new `.gid` file (you pick the name) to the `trusted_roots` folder of optin_manager:
-    
-    ```
-   cp -p <path_to_cbas>/deploy/trusted/certs/ca-cert.pem <path_to_ocf>/optin_manager/src/python/openflow/optin_manager/geni/v3/trusted_roots/cbas-<organisation>.gid
-    ```
-
+2. Add the certificates of the client's clearinghouse, CA and MA to the **GCF folder**
+  * Copy those to `~/.gcf/trusted_roots`:
+      
+      ```
+      cp -p <path_to_cbas>/deploy/trusted/certs/ch-cert.pem ~/.gcf/trusted_roots/felix-<organisation>-cbas-ch.gid
+      cp -p <path_to_cbas>/deploy/trusted/certs/ca-cert.pem ~/.gcf/trusted_roots/felix-<organisation>-cbas-ca.gid
+      cp -p <path_to_cbas>/deploy/trusted/certs/ma-cert.pem ~/.gcf/trusted_roots/felix-<organisation>-cbas-ma.gid
+      ```
   * **Note**: ensure that this file is unique, i.e. not previously saved under other name or coincident
 
-3. Append the MA's certificate to the Apache SSL file
-  * Take certificate from `<path_to_cbas>/deploy/trusted/certs/ma-cert.pem`
-  * Append it to the end of the `/etc/apache2/ssl.crt/ca_clients.crt` file
+3. Append the MA and CH certificates to the Apache SSL file
+  * Take certificates from `<path_to_cbas>/deploy/trusted/certs/ma-cert.pem` and `<path_to_cbas>/deploy/trusted/certs/ch-cert.pem`
+  * Append them to the end of the `/etc/apache2/ssl.crt/ca_clients.crt` file
   * Restart Apache
 
 ## Retrieving credentials for OMNI user
 
 * Use `getusercred` command to retrieve user credentials and place them under `~/.gcf/` folder
- * `python src/omni -f my_cbas --usercredfile ~/.gcf/bob-cred.xml -o getusercred`
+ * `python src/omni.py -f my_cbas --usercredfile ~/.gcf/bob-cred.xml -o getusercred`
  * **NOTE** By using `-f my_cbas` option we are telling omni to use `my_cbas` framework configuration from `~/.gcf/omni_config` file
 
 ### OMNI commands
@@ -60,6 +77,11 @@ Also, take care to change `$am_address/$endpoint` by:
 See OMNI help for a list of supported commands. The following are few typical calls using the GENIv3 API to contact RO, CRM, SDNRM or SERM:
 
 ```
+# Create a slice and save its credentials under `~/.gcf/mySliceCred.json`
+python src/omni.py -f my_cbas -V3 createslice "testslice" \ 
+      "2015-12-31T15:00:00+01:00" --cred ~/.gcf/bob-cred.xml  \ 
+      --debug -o --slicecredfile ~/.gcf/mySliceCred.json
+
 # Retrieve version and meta information of the RM
 python src/omni.py -f my_cbas -o -a $am_address/xmlrpc/geni/3/ -V 3 --debug \
                    getversion 
@@ -68,11 +90,6 @@ python src/omni.py -f my_cbas -o -a $am_address/xmlrpc/geni/3/ -V 3 --debug \
 # (e.g. servers for CRM/VTAM, switches for SDNRM/OFAM)
 python src/omni.py -f my_cbas -o -a $am_address/xmlrpc/geni/3/ -V 3 --debug \
                    --no-compress listresources
-
-# Create a slice and save its credentials under `~/.gcf/mySliceCred.json`
-python src/omni.py -f my_cbas -V3 createslice "testslice" \ 
-      "2015-12-31T15:00:00+01:00" --cred ~/.gcf/bob-cred.xml  \ 
-      --debug -o --slicecredfile ~/.gcf/mySliceCred.json
 
 # Retrieve contents (slivers) belonging to a given slice
 python src/omni.py -f my_cbas -V3 -o -a $am_address/xmlrpc/geni/3/ -V 3 --debug \
