@@ -2,29 +2,21 @@
 
 ---
 
-## Preparing the OMNI user, adding to default project and getting its credentials
+## Preparing the OMNI user and its project
 
-The user configured in omni_config file (default is '*bob*') must be registered with CBAS through Expedient. For this purpose, follow these steps:
+The user configured in omni_config file (default is '*bob*') must be registered with CBAS through AdminTool. For this purpose, follow these steps:
 
-1. Log on Expedient as administrator (using username/password or certificate option)
-1. Go to '*Account > Manage users*'
-1. Input user details and press 'create user' button. In next screen it will be shown if new user has been created.
-1. Log out of Expedient and log in as the new user (let's assume '*bob*') using username/password option
-1. Go to '*Account > Manage certificates*'
- 1. Press '*Regenerate*' to create a certificate and key pair. Download both the certificate and the certificate key. **NOTE**: Certificate key is not stored on the server and therefore can be downloaded only once.
- 1. After download, press the '*Back*' button
- 1. Now under '*Manage user bob's SSH keys*' press '*Regenerate new key pair*' in order to create SSH key pair for this user
- 1. Download and save Private and Public SSH keys
-1. Place downloaded certificate (e.g., `bob-cert.pem`) and certificate key (e.g., `bob-key.pem`) under `~/.gcf/` folder
-1. Add the new user (and any other) to the '*default*' project
- 1. Run the java admin tool of CBAS in a X11-enabled environment:
+1. Run the java admin tool of CBAS in a X11-enabled environment:
   ```
 java -jar <path_to_cbas>/javaadmintool/bin/admintool.jar
   ```
- 1. Create a new project called '*default*'
- 1. Add the new users (and any other able to create slices) to the project
- 1. Change the role of the new user (or any other) to '*ADMIN*'
- 
+1. Goto 'Members' tab and register a new member with desired username (e.g., `bob`). When it's prompted, save the certificate and private key on local machine. **NOTE**: Certificate key is not stored on the server and therefore can be saved only once.
+1. Place saved certificate (e.g., `bob-cert.pem`) and certificate key (e.g., `bob-key.pem`) under `~/.gcf/` folder.
+1. If desired you may provide Public SSH key for new user with button 'Edit SSH Key'
+1. In AdminTool goto 'Projects' tab and create a new project called '*default*'
+ 1. Add the new user (e.g., `bob`) to the project
+ 1. Change the role of the new user (or any other) to '*ADMIN*' to allow him create slices
+
 ## Adding CBAS to trusted roots
 
 1. Add the certificates of the client's clearinghouse, CA and MA to the **RMs** (CRM, SDNRM)
