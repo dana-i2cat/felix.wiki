@@ -19,7 +19,7 @@ java -jar <path_to_cbas>/javaadmintool/bin/admintool.jar
 
 ## Adding CBAS to trusted roots
 
-1. Add the certificates of the client's clearinghouse, CA and MA to the **RMs** (CRM, SDNRM)
+1. Add the certificates of CA, MA, and SA to the **RMs** (CRM, SDNRM)
   * Add it as a new `.gid` file (you pick the name) to the `trusted_roots` folder of vt_manager:
       
       ```
@@ -34,13 +34,13 @@ java -jar <path_to_cbas>/javaadmintool/bin/admintool.jar
       ```
   * **Note**: ensure that this file is unique, i.e. not previously saved under other name or coincident
 
-2. Add the certificates of the client's clearinghouse, CA and MA to the **GCF folder**
+2. Add the certificates of CA, MA, and SA to the **GCF folder**
   * Copy those to `~/.gcf/trusted_roots`:
       
       ```
-      cp -p <path_to_cbas>/deploy/trusted/certs/ch-cert.pem ~/.gcf/trusted_roots/felix-<organisation>-cbas-ch.gid
       cp -p <path_to_cbas>/deploy/trusted/certs/ca-cert.pem ~/.gcf/trusted_roots/felix-<organisation>-cbas-ca.gid
       cp -p <path_to_cbas>/deploy/trusted/certs/ma-cert.pem ~/.gcf/trusted_roots/felix-<organisation>-cbas-ma.gid
+      cp -p <path_to_cbas>/deploy/trusted/certs/sa-cert.pem ~/.gcf/trusted_roots/felix-<organisation>-cbas-sa.gid
       ```
   * **Note**: ensure that this file is unique, i.e. not previously saved under other name or coincident
 
