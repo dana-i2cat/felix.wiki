@@ -44,9 +44,9 @@ java -jar <path_to_cbas>/javaadmintool/bin/admintool.jar
       ```
   * **Note**: ensure that this file is unique, i.e. not previously saved under other name or coincident
 
-3. Append the MA and CA certificates to the Apache SSL file
-  * Take certificates from `<path_to_cbas>/deploy/trusted/certs/ma-cert.pem` and `<path_to_cbas>/deploy/trusted/certs/ch-cert.pem`
-  * Append them to the end of the `/etc/apache2/ssl.crt/ca_clients.crt` file
+3. Append the MA certificates to the Apache SSL file
+  * Take certificate from `<path_to_cbas>/deploy/trusted/certs/ma-cert.pem` 
+  * Append the contents to the end of the `/etc/apache2/ssl.crt/ca_clients.crt` file
   * Restart Apache
 
 ## Retrieving credentials for OMNI user
