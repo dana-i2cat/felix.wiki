@@ -103,6 +103,18 @@ python src/omni.py -a $am_address/xmlrpc/geni/3/ -V3 -f my_cbas getslicecred "te
 ```
 OMNI does not overwrite existing files, therefore it is recommended to delete the slice credential file if it already exists before running the above command.
 
+## Delegating slice credential
+Slice members may bestow their privileges on other members through credential delegation. Both OMNI and C-BAS support delegated credentials. Let's assume Bob has a slice named `testslice` and he wants to delegate his credentials for this slice to Alice. This require following steps
+
+1. Use `getusercred` command to retrieve user credentials of Bob
+ * `python src/omni.py -f my_cbas --usercredfile ~/.gcf/bob-cred.xml -o getusercred`
+1. Fetch slice credentials
+ * `python src/omni.py getslicecred testslice --cred  ~/.gcf/bob-cred.xml -o --slicecredfile sliceCredBob.xml`
+1. Use OMNI's script to delegate credentials to Alice. This step assumes that Bob's certificate and key are placed under `~/.gcf/` folder and Alice's certificate is placed under `./alice-cert.pem`
+ * `src/delegateSliceCred.py --cert ~/.gcf/bob-cert.pem --key ~/.gcf/bob-key.pem --slicecred sliceCredBob.xml --delegeegid ./alice-cert.pem`
+
+The last command will generate delegated credentials with name similar to `cbas--eict--de-alice-delegated-sliceCredBob.xml`. These delegated credentials can be used by Alice, for example, to renew slice at C-BAS or reserve resources at RMs as explained in above section.
+
 ### Troubleshooting
 
 #### Cannot create slice credential
