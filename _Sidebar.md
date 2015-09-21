@@ -16,6 +16,10 @@
             * [XEN server](https://github.com/dana-i2cat/felix/wiki/XEN_server_configuration)
     * **Management**
         * [(M)RO](https://github.com/dana-i2cat/felix/wiki/RO_management)
+* **Contributing**
+    * [Overview](https://github.com/dana-i2cat/felix/wiki/Contributing_overview)
+    * [Contact & teams](https://github.com/dana-i2cat/felix/wiki/Contributing_contact)
+    * [Procedure](https://github.com/dana-i2cat/felix/wiki/Contributing_procedure)
 * **Experimenting**
     * [OMNI client](https://github.com/dana-i2cat/felix/wiki/OMNI_client)
     * **CH**
