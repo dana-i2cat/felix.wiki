@@ -29,6 +29,8 @@ Contributing to the project can be done in multiple ways:
 * Adding a new module (e.g. a Resource Manager)
  * If you are interested in adding a different type of resources within the FELIX stack or adding capabilities through new modules, please add a new issue (with *enhancement* label) or contact the RO development team in advance. 
 
+Check the [procedure](https://github.com/dana-i2cat/felix/wiki/Contributing_procedure) page for detailed information on how to collaborate.
+
 ## Contact
 
 ### Development teams
