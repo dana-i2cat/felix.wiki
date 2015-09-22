@@ -52,7 +52,7 @@ Check the [procedure](https://github.com/dana-i2cat/felix/wiki/Contributing_proc
  f-okazaki@aist.go.jp
  ```
 
-* **Computing (CRM), OpenFlow (OFAM) and Expedient**:
+* **Computing (CRM), OpenFlow (SDNRM) and Expedient**:
  ```
  carolina.fernandez@i2cat.net
  carlos.bermudo@i2cat.net
