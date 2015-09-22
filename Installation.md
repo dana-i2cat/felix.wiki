@@ -45,7 +45,7 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
    
     If you have not installed Git previously, do it now
 
-1. For **Expedient**, **SDN RM (Opt-in)**, **C RM (VT manager)**: choose the components to install as a root user. This will implicitly trigger OFVER:
+1. For **Expedient**, **SDNRM (Opt-in)**, **CRM (VT manager)**: choose the components to install as a root user. This will implicitly trigger OFVER:
     ```
     cp -Rp /opt/felix_git /opt/felix/ocf
     cd /opt/felix/ocf
@@ -70,11 +70,21 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
 
     _`Note3`: When installing the component, you will need to create the certificates for the Certification Authority (CA) first and for the server later. Do not use the same Common Name (CN) for both of them, and make sure that the CN you use in the server later certificate (you can use an IP) is the same you then set in the `SITE_DOMAIN` field in the `localsettings.py` file._
 
+1. For **SERM**, access the `deploy` folder and run the installation script:
+    ```
+    cd modules/resource/manager/stitching-entity/deploy
+    ./install.sh
+    ```
+
+1. For **TNRM**, refer to its [README](https://github.com/dana-i2cat/felix/blob/transit-network/modules/resource/manager/transit-network/src/README.me) document.
+
 1. For **RO**, access the `deploy` folder and run the installation script:
     ```
     cd modules/resource/orchestrator/deploy
     ./install.sh
     ```
+
+1. For **CBAS**, follow its [Wiki page](https://github.com/dana-i2cat/felix/wiki/C-BAS) for details on installation and configuration.
 
 1. For **OXAD** (XEN agent for virtualization purposes):
 
@@ -130,7 +140,15 @@ Please have a look to the wiki *Configuration* section for detailed component co
     /etc/init.d/felix-mro start
     ```
 
-    _(In case the init script was not found under `/etc/init.d/`, create there a symbolic link to the proper init scritp: `felix-ro` -> `modules/resource/orchestrator/deploy/bin/felix-ro.sh` or `felix-mro` -> `modules/resource/orchestrator/deploy/bin/felix-mro.sh`)_
+    _(In case the init script was not found under `/etc/init.d/`, create there a symbolic link to the proper init script: `felix-ro` -> `modules/resource/orchestrator/deploy/bin/felix-ro.sh` or `felix-mro` -> `modules/resource/orchestrator/deploy/bin/felix-mro.sh`)_
+1. **SERM** needs to be started via its corresponding UNIX init script:
+
+    ```
+    # Starting SERM
+    /etc/init.d/felix-serm start
+    ```
+
+    _(In case the init script was not found under `/etc/init.d/`, create there a symbolic link to the proper init script: `modules/resource/manager/stitching-entity/deploy/bin/felix-serm.sh`)_
 1. **OXAD** is also to be started via its corresponding UNIX init script:
 
     ```
