@@ -190,12 +190,22 @@ The following prerequisites are needed priot to install Ryu:
 Or install from the source code:
 
 ```$ git clone git://github.com/osrg/ryu.git```
-```$ cd ryu; python ./setup.py install```
+```$ cd ryu; python setup.py install```
 
 ##How to run SE-RM-OF-CTRL
 
-```$ ~/ryu\> PYTHONPATH=. ./bin/ryu-manager --verbose ryu/app/ofctl_rest.py```
-ofctl_rest is one of the built-in Ryu application.
+```
+$ ~/ryu\> PYTHONPATH=. ./bin/ryu-manager --verbose ryu/app/ofctl_rest.py
+```
+
+Or
+
+```
+ryu-manager --ofp-tcp-listen-port <SEC_CHNL> /opt/ryu/ryu/app/ofctl_rest.py --wsapi-port <RST_PORT>
+```
+Where SEC_CHNL is the port to connect to the secure channel of the switch and <REST_PORT> is the port where the SERM Ryu controller is contacted (typically 8080).
+
+Note: ofctl_rest is one of the built-in Ryu application.
 
 ###REST API interface
 
@@ -203,7 +213,17 @@ ryu.app.ofctl_rest provides REST APIs for retrieving the switch stats and Updati
 
 ##Example of use
 
-To add flowmod whitch translates VLAN_ID=333 on in_port=12 to VLAN_ID=555 on out_port=13:
+To check connection from Ryu controller to switch and obtain information:
+
+```
+# Obtain dpids of connected switches
+# curl -X GET http://localhost:8080/stats/switches
+# Obtain description of a given dpid
+# curl -X GET http://localhost:8080/stats/desc/1153054187959163328
+{"1153054187959163328": {"dp_desc": "None", "sw_desc": "VER 1.0", "hw_desc": "BTTF", "serial_num": "None", "mfr_desc": "HP Networking"}}
+```
+
+To add flowmod which translates VLAN_ID=333 on in_port=12 to VLAN_ID=555 on out_port=13:
 ```bash
 $ curl -X POST -d \
   '{"dpid":110533270894679, "cookie":1, "cookie_mask":1, "table_id":0, "idle_timeout":30, \
@@ -213,7 +233,7 @@ $ curl -X POST -d \
   http://localhost:8080/stats/flowentry/add
 ```
 
-To delete above flowmode:
+To delete above flowmod:
 ```bash
 $ curl -X POST -d \
  '{"dpid":110533270894679, "cookie":1, "cookie_mask":1, "table_id":0, "idle_timeout":30, \
@@ -240,6 +260,6 @@ The SE-RM component uses the Ryu REST application to install and delete the flow
 ```yaml
 host: 127.0.0.1
 rest_port: 8080
-dpid : 0000000000000001
+dpid : 0x0000000000000001
 ```
 After the proper configuration the plugin is connecting to Ryu controller using the REST API and provisions the flows.
