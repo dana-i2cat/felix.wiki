@@ -218,6 +218,7 @@ To check connection from Ryu controller to switch and obtain information:
 ```
 # Obtain dpids of connected switches
 # curl -X GET http://localhost:8080/stats/switches
+[1153054187959163328]
 # Obtain description of a given dpid
 # curl -X GET http://localhost:8080/stats/desc/1153054187959163328
 {"1153054187959163328": {"dp_desc": "None", "sw_desc": "VER 1.0", "hw_desc": "BTTF", "serial_num": "None", "mfr_desc": "HP Networking"}}
@@ -231,6 +232,12 @@ $ curl -X POST -d \
   "match":   {"dl_vlan":333, "in_port":12}, \
   "actions":[{"type":"SET_VLAN_VID","vlan_vid":555},{"type":"OUTPUT","port":13}]}' \
   http://localhost:8080/stats/flowentry/add
+```
+
+To verify the flows installed in the switch:
+```
+# curl -X GET http://localhost:8080/stats/flow/1153054187959163328
+{"1153054187959163328": []}
 ```
 
 To delete above flowmod:
