@@ -36,43 +36,39 @@ Check the [procedure](https://github.com/dana-i2cat/felix/wiki/Contributing_proc
 ### Development teams
 
 * **Resource Orchestrator (RO)**:
- ```
- r.monno@nextworks.it
- carolina.fernandez@i2cat.net
- ```
+
+ *r&#46;monno&#64;nextworks&#46;it*
+
+ *carolina&#46;fernandez&#64;i2cat&#46;net*
 
 * **Stitching Entity (SERM)**:
- ```
- kdombek@man.poznan.pl
- ```
+
+ *kdombek&#64;man&#46;poznan&#46;pl*
 
 * **Transport Network (TNRM)**:
- ```
- atsuko.takefusa@aist.go.jp
- f-okazaki@aist.go.jp
- ```
+
+ *atsuko&#46;takefusa&#64;aist&#46;go&#46;jp*
+
+ *f-okazaki&#64;aist&#46;go&#46;jp*
 
 * **Computing (CRM), OpenFlow (SDNRM) and Expedient**:
- ```
- carolina.fernandez@i2cat.net
- carlos.bermudo@i2cat.net
- ```
+
+ *carolina&#46;fernandez&#64;i2cat&#46;net*
+
+ *carlos&#46;bermudo&#64;i2cat&#46;net*
 
 * **Monitoring System (MS)**:
- ```
- ikeda@ote.kddi.com 
- ```
+
+ *ikeda&#64;ote&#46;kddi&#46;com*
 
 * **Certificate-based Clearinghouse (C-BAS)**:
- ```
- umar.toseef@eict.de
- ```
+
+ *umar&#46;toseef&#64;eict&#46;de*
 
 ### Documentation
 
 * **User documentation**
-Please refer to the history of the GitHub wiki page you would like to edit in order to identify the main contributor, then send an e-mail to that person. If there is no direct contact, contact `carolina.fernandez@i2cat.net`.
+Please refer to the history of the GitHub wiki page you would like to edit in order to identify the main contributor, then send an e-mail to that person. If there is no direct contact, contact *carolina&#46;fernandez&#64;i2cat&#46;net*.
 
 * **Technical documentation**
 Same as in [development teams](https://github.com/dana-i2cat/felix/wiki/Contributing_overview#Development_teams).
-
