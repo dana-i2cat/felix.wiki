@@ -72,3 +72,14 @@ To participate in FELIX you should first familiarise with its [Architecture](htt
     * *Configuration files*: ```vt_manager/src/python/agent/*Settings.py```
     * *Provisioning VMs*: ```vt_manager/src/python/agent/provisioning/ProvisioningDispatcher.py```
      * *XEN provisioning*: ```vt_manager/src/python/agent/xen/provisioning```
+
+## MS
+
+* *Public Monitoring*: ```modules/monitoring/modules/monitoring/public/src/```
+  * *Configuration files*: ```modules/monitoring/public/src/localsettings.py```
+* *Monitoring System*: ```msjp```
+  * *Configuration files*: ```msjp/mon_*.conf```
+  * *API and data collector*: ```msjp/monitoring_*.py```
+   * *API internals*: ```msjp/module/api/```
+   * *Collector internals*: ```msjp/module/collector/```
+  * *Schema for creating DB*: ```msjp/schema```
