@@ -2,9 +2,11 @@ FELIX aims to provide a framework for integration of resources of different kind
 
 # Architecture
 
-The resulting architecture attempts to be flexible and scalable enough to assure proper interaction between various system components. The FELIX project uses a hybrid hierarchical model for inter-domain communication, where the upper layers contain a software module that aggregates information on the lower layers and act as a central point for operations such as interworking with the monitoring module.
+The resulting architecture attempts to be flexible and scalable enough to assure proper interaction between various system components.
 
 ![Hybrid architecture in in FELIX](img/felix-architecture-hybrid.png)
+
+The FELIX project uses a hybrid hierarchical model for inter-domain communication, where the upper layers contain a software module that aggregates information on the lower layers and act as a central point for operations such as interworking with the monitoring module.
 
 # Spaces within FELIX
 
@@ -13,7 +15,7 @@ A FELIX testbed can be seen as a combination of two spaces:
 ![Overview of spaces in a FELIX testbed](img/spaces-overview.png)
 
 * **FELIX Space**: consists of management and control tools to coordinate processes of creation of a virtual environment in a heterogeneous, multi-domain and geographically distant test-bed. The components of the FELIX space operate in a hybrid hierarchical model, to enable efficient information management and sharing across multi-domain environment.
-* **User Space"": consists of any tool or application a user wants to deploy to control his virtual network environment or to execute a particular operation within it. The selection of tools is completely dependent on specific user requirements and is out of scope of the FELIX framework.
+* **User Space**: consists of any tool or application a user wants to deploy to control his virtual network environment or to execute a particular operation within it. The selection of tools is completely dependent on specific user requirements and is out of scope of the FELIX framework.
 
 Both spaces play distinct roles in creation and operation of each virtual network environment, which is created by the FELIX Space upon a request from a user, and then managed by user tools in the USER Space. 
 
@@ -27,9 +29,9 @@ The FELIX Space relies on the FELIX Management Stack (FMS), which consists of *R
 
 ![The FELIX Management Stack](img/felix-fms.png)
 
-![Modules in FELIX](img/felix-modules.png)
+The image above shows the different modules used in FELIX and their managed resources. On the other hand, the image below shows a simplified view of the relations between modules in the FELIX Management Stack.
 
-The images above show the different modules used in FELIX and their managed resources, as well as a simplified view of the relations between modules in the FELIX Management Stack.
+![Modules in FELIX](img/felix-modules.png)
 
 The User Space configuration depends mostly on FELIX end user preferences and choices. The user has a freedom to choice any Resource Controller, that is suitable for his/her needs. This controller is in charge of managing the creation, modification and deletion of slices related to the experiments (including all functionality, APIs and applications) basing on resources assigned by the FELIX Space components.
 
@@ -47,17 +49,17 @@ The Resource Managers (RMs) are software modules in charge of controlling a spec
 
 FELIX defines four basic types of RMs:
 
-* Transit Network RM (TNRM) for the management of Transit Network
-* Software-Defined Networking RM (SDNRM) for the management of SDN (here, OpenFlow)-related resources
-* Stitching Entity RM (SERM) for the mapping of the two above domains
-* Computing RM (CRM) for managing Virtual Machines in different hypervisors
+* **Transit Network RM** (TNRM) for the management of Transit Network
+* **Software-Defined Networking RM** (SDNRM) for the management of SDN (here, OpenFlow)-related resources
+* **Stitching Entity RM** (SERM) for the mapping of the two above domains
+* **Computing RM** (CRM) for managing Virtual Machines in different hypervisors
 
 # Transit Network Resource Manager
 
 The TNRM is focused on the on-demand multi-domain provisioning of connectivity in the transit segment. TNRM comes in two flavours:
 
 * **NSI-TNRM**
-* **GRE-TNRM*
+* **GRE-TNRM**
 
 The image below shows the location of TNRM and its interactions.
 
@@ -65,7 +67,7 @@ The image below shows the location of TNRM and its interactions.
 
 # Software-Defined Resource Manager
 
-The SDNRM controls the OpenFlow-based L2 resources. To achieve that, it uses the latest version (1.4.0-1) of the FlowVisor network controller as a proxy between the controller defined by the user in the User Space and the switches residing in the infrastructure.
+The SDNRM controls the OpenFlow-based L2 resources. To achieve that, it uses the latest version (*1.4.0-1*) of the FlowVisor network controller as a proxy between the controller defined by the user in the User Space and the switches residing in the infrastructure.
 
 ![SDNRM module in FELIX](img/felix-module-sdnrm.png)
 
