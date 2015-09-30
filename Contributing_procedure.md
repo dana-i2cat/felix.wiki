@@ -45,7 +45,7 @@ git send-email --smtp-server=<smpt_email_server> *.patch
 
 ### Fixing and extending the source or documentation of a module
 
-If you perform any bug fixing on the source code of one of the FELIX modules, develop a new module or improve documentation of one of the modules; you should contact the involved [development teams](https://github.com/dana-i2cat/felix/wiki/Contributing_overview#Development_teams) to integrate your changes in the component branch. After that, your name (and optionally your e-mail) will be added to an `AUTHORS` file within the source of the component.
+If you perform any bug fixing on the source code of one of the FELIX modules, develop a new module or improve documentation of one of the modules; you should contact the involved [development teams](https://github.com/dana-i2cat/felix/wiki/Contributing_overview#Development_teams) to integrate your changes in the component branch. After that, your name (and optionally your e-mail) will be added to a `CONTRIBUTORS` file within the source of the component.
 
 #### Sending a pull request through GitHub
 
