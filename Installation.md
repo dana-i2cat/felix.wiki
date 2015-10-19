@@ -110,6 +110,8 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
     ./ofver install
     ```
 
+    _`Note4`: Depending on the OS and Python version you use (2.6 is recommended for OXAD), you may need to install some missing packages (i.e. [@DamianParniewicz](https://github.com/damomeen) reported `python-argparse` is missing).
+
     Finally, the tree should look like:
     
     ```
@@ -122,11 +124,11 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
 
     ```
 
-    _`Note4`: A [Network File System](http://en.wikipedia.org/wiki/Network_File_System) (NFS) can be mounted on the `remote` folder, replacing it. This is useful if you have limited disk space on your server, since any VM image not being currently used by users is stored under that path._
+    _`Note5`: A [Network File System](http://en.wikipedia.org/wiki/Network_File_System) (NFS) can be mounted on the `remote` folder, replacing it. This is useful if you have limited disk space on your server, since any VM image not being currently used by users is stored under that path._
 
 ## Additional notes
 
-  _`Note5`: C RM (VT AM) will show also a config file for SFA settings. You may only change there the attributes starting with `LDAP` and null them (i.e. set to blank strings or lists)._
+  _`Note6`: C RM (VT AM) will show also a config file for SFA settings. You may only change there the attributes starting with `LDAP` and null them (i.e. set to blank strings or lists)._
 
 Please have a look to the wiki *Configuration* section for detailed component configuration.
 
