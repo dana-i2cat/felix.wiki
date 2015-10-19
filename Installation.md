@@ -88,10 +88,12 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
 
 1. For **OXAD** (XEN agent for virtualization purposes):
 
-    Create the directory and clone the repository:
+    Create the directory, clone the repository and checkout to the *ocf* branch:
     ```
     mkdir -p /opt/ofelia/oxa
     git clone https://github.com/dana-i2cat/felix.git /opt/ofelia/oxa/repository
+    cd /opt/ofelia/oxa/repository
+    git checkout ocf
     ```
 
     The tree should look like:
