@@ -110,7 +110,7 @@ Please <u>meet the following requirements strictly</u>, or you may find several 
     ./ofver install
     ```
 
-    _`Note4`: Depending on the OS and Python version you use (2.6 is recommended for OXAD), you may need to install some missing packages (i.e. [@DamianParniewicz](https://github.com/damomeen) reported `python-argparse` is missing)._
+    _`Note4`: Depending on the OS and Python version you use (2.6 is recommended for OXAD), you may need to install some missing packages. For instance, [@DamianParniewicz](https://github.com/damomeen) reported that `python-argparse` is missing)._
 
     Finally, the tree should look like:
     
