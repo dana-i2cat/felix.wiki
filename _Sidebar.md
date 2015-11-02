@@ -9,8 +9,9 @@
             * [Expedient](https://github.com/dana-i2cat/felix/wiki/GUI_configuration)
             * [(M)RO](https://github.com/dana-i2cat/felix/wiki/RO_configuration)
             * [SDN RM](https://github.com/dana-i2cat/felix/wiki/SDNRM_configuration)
-            * [XEN CRM](https://github.com/dana-i2cat/felix/wiki/XEN_CRM_configuration)
-            * [KVM CRM](https://github.com/dana-i2cat/felix/wiki/KVM_CRM_configuration)
+            * **CRM**
+              * [XEN CRM](https://github.com/dana-i2cat/felix/wiki/XEN_CRM_configuration)
+              * [KVM CRM](https://github.com/dana-i2cat/felix/wiki/KVM_CRM_configuration)
             * [SE RM](https://github.com/dana-i2cat/felix/wiki/SERM_configuration)
             * [C-BAS](https://github.com/dana-i2cat/felix/wiki/C-BAS)
         * **Infrastructure**
