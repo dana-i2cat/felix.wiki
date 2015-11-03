@@ -35,7 +35,7 @@ cp sdnrm.json.example sdnrm.json
 cp serm.json.example serm.json
 ```
 
-The result files `crm.json`, `sdnrm.json` and `serm.json` **must be filled with valid data** for an **RO** instance (that is, an instance running as RO, not  MRO) with appropriate values. These are needed to monitor the physical devices (i.e. servers, OpenFlow switches, Stitching Entity switch) that are advertised through the RMs. 
+The result files `crm.json`, `sdnrm.json` and `serm.json` **must be filled with appropriate data** (e.g. "_organisationName_" replaced by your real organisation's name, etc) for an **RO** instance (that is, an instance running as RO, not  MRO). These are needed to monitor the physical devices (i.e. servers, OpenFlow switches, Stitching Entity switch) that are advertised through the RMs. 
 
 # Adding managed RMs/ROs
 
