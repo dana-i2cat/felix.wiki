@@ -27,7 +27,15 @@ The default settings files (`flask.conf`, `geniv3.conf`, `log.conf`, `ro.conf`) 
 
 ### Configuration for monitoring
 
-The files `crm.json`, `sdnrm.json` and `serm.json` **must be filled** for an **RO** instance (that is, an instance running as RO, not  MRO) with appropriate values. These are needed to monitor the physical devices (i.e. servers, OpenFlow switches, Stitching Entity switch) that are advertised through the RMs. An _*.example_ file is included to provide more insight. Note that 
+For each component, a _*.json.example_ file is provided for reference. Copy each of them and remove the "_example_", then fill with proper data.
+
+```
+cp crm.json.example crm.json
+cp sdnrm.json.example sdnrm.json
+cp serm.json.example serm.json
+```
+
+The result files `crm.json`, `sdnrm.json` and `serm.json` **must be filled with valid data** for an **RO** instance (that is, an instance running as RO, not  MRO) with appropriate values. These are needed to monitor the physical devices (i.e. servers, OpenFlow switches, Stitching Entity switch) that are advertised through the RMs. 
 
 # Adding managed RMs/ROs
 
