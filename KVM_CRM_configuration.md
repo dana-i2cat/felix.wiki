@@ -17,7 +17,6 @@ INSTALLING KVM-CRM
 
 # 1. Requirements
 
-
 * KVM-VT (VT manager for KVM)
   * One (or more) GNU/Linux Debian-based distros
   * Developed and ensured to work under Debian 7.0 (Wheezy) using
@@ -37,6 +36,8 @@ INSTALLING KVM-CRM
 
 # 2. Installing
 
+Note #1: Currently, KVM-CRM (branch "*kvm-crm-integ*") must be installed in a different machine than any element of the OCF stack (branch "*ocf*"). If all of them are required to run in a single machine, be sure to copy/move every new folder of KVM-CRM (*core_kvm*, *vt_manager_kvm*) to $OCF_PATH (i.e. the same folder where the OCF stack is located) and run the installer from that location.
+
 ## 2.1 Clone the KVM-CRM repository:
 
     mkdir -p /opt/felix/kvm-crm
@@ -52,13 +53,13 @@ INSTALLING KVM-CRM
 
 The following actions will take place:
 - Install dependencies
-- Build Certificates (see Note #1)
+- Build Certificates (see Note #2)
 - Configure Apache
 - Set file permissions
 - Modify the localsettings.py or mySettings.py depending on the component being installed
 - Populate database
 
-Note #1: When installing the component, you will need to create the
+Note #2: When installing the component, you will need to create the
 certificates for the Certification Authority (CA) first and for the
 component later. Do not use the same Common Name (CN) for both of them,
 and make sure that the CN you use in the component later certificate
