@@ -90,17 +90,21 @@ Choose the RM to configure [c,sdn,se,tn,ro] (any other to quit):
 
 ### Allowing requests to the SFA and GENIv3 interfaces
 
-The last step for configuration relates to the management of the clients that are allowed to communicate against the GENIv3 API of the RO. As with C RM and SDN RM, RO requires to authorise the certificate of the clearinghouse that issues the credentials of the client you want to allow. Such certificate can be found in `~/.gcf/ch-cert.pem` in case you are using the GENI Control Framework and Clearinghouse.
+The last step relates to the management of the clients that are allowed to communicate against the GENIv3 API of the RO. As with C RM and SDN RM, RO requires to authorise the certificate of the clearinghouse that issues the credentials of the client you want to allow.
 
-_`Note1`: in the first stages of deployment, every FELIX island will use the same certificates (and respective keys) for ClearingHouse and user Alice. Request such certificates and place them in `~/.gcf/ch-cert.pem` (`~/.gcf/ch-key.pem`), `~/.gcf/trusted_roots/ch-cert.pem`, `~/.gcf/trusted_roots/CATedCACerts.pem` and `~/.gcf/alice-cert.pem` (`~/.gcf/alice-key.pem`), respectively. If using RMs that request to have a copy of the client or peer certificate to be trusted, place the Clearinghouse certificate under their respective folders (see below for RO)._
+The CH/CA certificate of each allowed clearinghouse **must be copied in the `trusted` folder of RO**: 
 
-Enabling a specific peer is achieved in a simple step:
-
-1. Add the certificate of the client's clearinghouse in the RO
-  * Add it as a new `.gid` file (you pick the name) to the `trusted` folder.
-    
-    ```
-    cp -p ~/.gcf/ch-cert.pem <path_to_ro>/modules/resource/orchestrator/cert/trusted/felix-<organisation>.gid
-    ```
+1. Stop the RO or MRO service
+1. Add the certificate of the client's clearinghouse in the RO or MRO trusted folder. Depending on the clearinghouse used:
+  ```
+  ro_cert_trusted=<path_to_ro>/modules/resource/orchestrator/cert/trusted/
+  
+  # When using the GENI Control Framework and Clearinghouse...
+  cp -p ~/.gcf/ch-cert.pem $ro_cert_trusted/felix-<organisation>-gcf-ch.pem
+  # When using the C-BAS (own island)...
+  cp -p <path_to_cbas>/deploy/trusted/certs/ca-cert.pem $ro_cert_trusted/felix-<organisation>-cbas-ca.pem
+  # When using the C-BAS (other island)... Request their CA certificate first!
+  cp -p ca-cert.pem $ro_cert_trusted/felix-<organisation>-cbas-ca.pem
+  ```
   * **Note**: ensure that this file is unique, i.e. not previously saved under other name or coincident
-  * Restart the RO service
+1. Restart the RO or MRO service
