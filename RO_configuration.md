@@ -12,18 +12,23 @@ The configuration files are located under `modules/resource/orchestrator/conf`. 
 
 Some settings must be changed:
 
-* `ro.conf`:
- * In section `[master_ro]`:
-   * Set `mro_enabled = True`
- * In section `[monitoring]`:
-   * Set `address` and `port` to proper values, pointing to MMS. Example: 127.0.0.1, 18448
+* `auth.conf`:
+ * In section *[clearinghouse]*:
+   * Verify that the data to access the Clearinghouse is accurate (e.g. if you have _N_ CHs in a server)
 * `flask.conf`:
- * In section `[general]`:
+ * In section *[general]*:
    * Set `host` and `port` to proper values, pointing to MRO. Example: 127.0.0.1, 18440
+* `ro.conf`:
+ * In section *[master_ro]*:
+   * Set `mro_enabled = True`
+ * In section *[monitoring]*:
+   * Set `address` and `port` to proper values, pointing to MMS. Example: 127.0.0.1, 18448
 
 ## Configuration for RO
 
-The default settings files (`flask.conf`, `geniv3.conf`, `log.conf`, `ro.conf`) should be left in their original form.
+The default settings files (`auth.conf`, `flask.conf`, `geniv3.conf`, `log.conf`, `ro.conf`) should be left in their original form.
+
+* **Note**: some data may be changed to correctly point to your installations (e.g. CH host/port)
 
 ### Configuration for monitoring
 
@@ -37,9 +42,11 @@ cp serm.json.example serm.json
 
 The result files `crm.json`, `sdnrm.json` and `serm.json` **must be filled with appropriate data** (e.g. "_organisationName_" replaced by your real organisation's name, etc) for an **RO** instance (that is, an instance running as RO, not  MRO). These are needed to monitor the physical devices (i.e. servers, OpenFlow switches, Stitching Entity switch) that are advertised through the RMs. 
 
-# Adding managed RMs/ROs
+# Managing peers
 
-The MRO and RO keep a list of peers (typically, ROs for MRO and RMs for RO). This list is used to steer the experimenter requests and also to peridically update the resources.
+Both MRO and RO keep a list of peers (typically, ROs for MRO and RMs for RO). This list is used to steer the experimenter requests and also to periodically update the resources.
+
+## Adding managed peers
 
 The data can be inserted either by the ``manage.py`` script or using the ``configure_rms.sh`` interactive script:
 
@@ -85,6 +92,13 @@ Choose the RM to configure [c,sdn,se,tn,ro] (any other to quit):
       ```
       python manage.py dump
       ```
+
+## Checking managed peers
+
+The list of RMs and ROs managed by RO or MRO can be consulted in two ways:
+
+* **Script**: admin script (as explained above)
+* **Web**: at the endpoint `http://<ro_host>:<ro_port>/peers`
 
 ## SFA and GENI procedures
 
