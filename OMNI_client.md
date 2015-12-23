@@ -197,7 +197,100 @@ Several tags here as well to be customised to fit the parameters of the desired 
 
 #### RO
 
-In order to send a request to RO, the resources defined in the above RSpecs must be placed (without the `xml` and `rspec` tags) inside the following structure:
+In order to send a request to RO, the resources defined in the above RSpecs must be placed (without the `xml` and `rspec` tags) inside the request RSpec. There are two ways to do this:
+
+##### Implicit request
+
+Define resources within each domain (computing nodes and SDN flowspaces). Pick the name of the domains that will be connected (*virtual links*), and the RO will internally determine a suitable path (***note: in progress***).
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<rspec  type="request"
+        xs:schemaLocation="http://www.geni.net/resources/rspec/3
+                           http://hpn.east.isi.edu/rspec/ext/stitch/0.1/
+                           http://hpn.east.isi.edu/rspec/ext/stitch/0.1/stitch-schema.xsd
+                           http://www.geni.net/resources/rspec/3/request.xsd"
+        xmlns="http://www.geni.net/resources/rspec/3"
+        xmlns:xs="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:openflow="http://www.geni.net/resources/rspec/ext/openflow/3"
+        xmlns:felix="http://ict-felix.eu/serm_request"
+        xmlns:sharedvlan="http://www.geni.net/resources/rspec/ext/shared-vlan/1"
+        xmlns:stitch="http://hpn.east.isi.edu/rspec/ext/stitch/0.1/"
+        xmlns:emulab="http://www.protogeni.net/resources/rspec/ext/emulab/1">
+
+  <!-- C @ i2CAT -->
+  <node client_id="SampleTestVMVerdaguer"
+        component_id="urn:publicid:IDN+ocf:i2cat:vtam+node+Verdaguer"
+        component_manager_id="urn:publicid:IDN+ocf:i2cat:vtam+authority+cm"
+        exclusive="true">
+      <sliver_type name="emulab-xen">
+        <emulab:xen cores="1" ram="512" disk="8"/>
+        <disk_image name="urn:publicid:IDN+wall2.ilabt.iminds.be+image+emulab-ops//DEB60_64-VLAN"/>
+     </sliver_type>
+  </node>
+
+  <!-- C @ AIST -->
+  <node client_id="aistkvmDC3" 
+        component_id="urn:publicid:IDN+ocf:aist:vtam+node+dc1-3" 
+        component_manager_id="urn:publicid:IDN+ocf:aist:vtam+authority+cm" 
+        exclusive="true">
+      <sliver_type name="emulab-xen">
+        <emulab:xen cores="1" ram="512" disk="10"/>
+        <disk_image name="urn:publicid:IDN+wall2.ilabt.iminds.be+image+emulab-ops//DEB60_64-VLAN"/>
+      </sliver_type>
+  </node>
+
+  <!-- SDN @ i2CAT -->
+    <openflow:sliver email="user@mail" description="OF-request for i2CAT island">
+        <openflow:controller url="tcp:x.y.z.w:6633" type="primary"/>
+        <openflow:group name="i2CAT">
+            <openflow:datapath component_id="urn:publicid:IDN+openflow:ocf:i2cat:ofam+datapath+00:10:00:00:00:00:00:01"
+                               component_manager_id="urn:publicid:IDN+openflow:ocf:i2cat:ofam+authority+cm"
+                               dpid="00:10:00:00:00:00:00:01">
+                <openflow:port name="GBE0/6" num="6"/>
+                <openflow:port name="GBE0/12" num="12"/>
+            </openflow:datapath>
+        </openflow:group>
+        <openflow:match>
+            <openflow:use-group name="i2CAT"/>
+            <openflow:packet>
+                <openflow:dl_vlan value="2978" />
+            </openflow:packet>
+        </openflow:match>
+    </openflow:sliver>
+
+  <!-- SDN @ AIST -->
+  <openflow:sliver email="user@mail" description="OF-request for AIST island">
+    <openflow:controller url="tcp:x.y.z.w:6633" type="primary"/>
+    <openflow:group name="AIST">
+      <openflow:datapath component_id="urn:publicid:IDN+openflow:ocf:aist:ofam+datapath+00:00:00:00:00:00:00:01"
+                         component_manager_id="urn:publicid:IDN+openflow:ocf:aist:ofam+authority+cm"
+                         dpid="00:00:00:00:00:00:00:01">
+        <openflow:port num="3" name="eth14"/>
+        <openflow:port num="5" name="eth3"/>
+      </openflow:datapath>
+    </openflow:group>
+    <openflow:match>
+      <openflow:use-group name="AIST"/>
+      <openflow:packet>
+        <openflow:dl_vlan value="1780" />
+      </openflow:packet>
+    </openflow:match>
+  </openflow:sliver>
+
+  <!-- Virtual link - GRE [ i2CAT - AIST ] -->
+  <link client_id="urn:publicid:IDN+fms:i2cat:mapper+link+i2cat_aist">
+    <component_manager name="urn:publicid:IDN+fms:i2cat:mapper+authority+cm"/>
+    <link_type name="urn:felix+virtual_link+type+gre"/>
+    <interface_ref client_id="urn:publicid:IDN+fms:i2cat:mapper+domain+i2cat"/>
+    <interface_ref client_id="urn:publicid:IDN+fms:i2cat:mapper+domain+aist"/>
+  </link>
+</rspec>
+```
+
+##### Explicit request
+
+Define all the resources within the domain (computing nodes and SDN flowspaces), as well as the transit network resources (STPs) and, optionally, also the low-level interconnection between transit network domains (stitching).
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -213,7 +306,7 @@ In order to send a request to RO, the resources defined in the above RSpecs must
             http://www.geni.net/resources/rspec/ext/openflow/3/of-resv.xsd"
         type="request">
 
-    ... PLACE CRM, SDNRM, SERM, TNRM resources here ...
+    ... PLACE CRM, SDNRM, TNRM [and optionally SERM] resources here ...
 
 </rspec>
 ```
