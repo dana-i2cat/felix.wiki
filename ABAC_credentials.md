@@ -18,12 +18,12 @@ You may follow the [installation](http://abac.deterlab.net/wiki/WikiStart#Instal
 ```
 current=$PWD
 abac_dep=abac-0.1.9
-ro_dependencies=/opt/felix/dependencies
-mkdir -p $ro_dependencies
-cd $ro_dependencies
+felix_dependencies=/opt/felix/dependencies
+mkdir -p $felix_dependencies
+cd $felix_dependencies
 
-wget http://abac.deterlab.net/src/$abac_dep.tar.gz -P $ro_dependencies/
-tar -zxvf $ro_dependencies/$abac_dep.tar.gz -C $ro_dependencies/
+wget http://abac.deterlab.net/src/$abac_dep.tar.gz -P $felix_dependencies/
+tar -zxvf $felix_dependencies/$abac_dep.tar.gz -C $felix_dependencies/
 cd $abac_dep
 
 ./configure
