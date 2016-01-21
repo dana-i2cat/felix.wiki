@@ -26,4 +26,5 @@
     * [OMNI client](https://github.com/dana-i2cat/felix/wiki/OMNI_client)
     * **CH**
       * [CBAS](https://github.com/dana-i2cat/felix/wiki/CBAS_clearinghouse)
+        * [ABAC creds](https://github.com/dana-i2cat/felix/wiki/ABAC_credentials)
       * [GENI](https://github.com/dana-i2cat/felix/wiki/GCF_clearinghouse)
